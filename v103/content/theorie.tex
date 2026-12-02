@@ -7,7 +7,7 @@ Ziel des Versuchs ist es, den Elastizitätsmodul E verschiedener Metalle und Leg
 
 \subsection{Problemstellung}
 Wenn Kräfte an der Oberfläche eines Körpers angreifen, kann sich dessen Form oder Volumen verändern. Rechnet man diese Kräfte auf eine Flächeneinheit um, landet man bei der Spannung. Drückt oder zieht die Kraft senkrecht auf die Oberfläche, nennt man das Normalspannung $\sigma$ (bzw. Druck), läuft sie parallel zur Oberfläche, ist es eine Tangential- oder Schubspannung.\\
-Wie stark sich der Körper dabei verformt, bildet die relative Längenänderung $\frac{\increment L }{L}$ ab. Ist diese relative Änderung hinreichend klein, besteht ein linearer Zusammenhang zwischen der Deformation $\frac{\increment L }{L}$ und der angreifenden Normalspannung $\sigma$.\\
+Wie stark sich der Körper dabei verformt, bildet die relative Längenänderung $\frac{\increment L }{L}$ ab. Das bedeutet, dass die Längenänderung $\increment L = L_{\text neu} - L$ ins Verhältnis zur ursprünglichen Länge $L$ gesetzt wird. Ist diese relative Änderung hinreichend klein, besteht ein linearer Zusammenhang zwischen der Deformation $\frac{\increment L }{L}$ und der angreifenden Normalspannung $\sigma$.\\
 Dieser Zusammenhang wird durch das Hookesche Gesetz beschrieben:\\
 \begin{equation}
   \sigma = E \frac{\increment L }{L}  
@@ -24,7 +24,7 @@ Um E im Versuch gut messen zu können, nutzt man oft die Biegung. Schon mit verg
 \end{figure}
 Bei der Biegung eines Stabes entstehen unterschiedliche Längenänderungen über seinen Querschnitt Q. Bei einseitiger Einspannung werden die oberen Schichten gedehnt und erfahren Zugspannungen, während die unteren Schichten gestaucht werden und unter Druckspannungen stehen. Zwischen diesen Bereichen befindet sich die neutrale Faser. Sie verändert bei der Biegung ihre Länge nicht und ist spannungsfrei.\\
 Eine äußere Kraft F erzeugt ein Drehmoment ($M_F$), das den Stab verformt und nach unten biegen möchte, während die innere Spannung des Materials mit einem rückstellenden Moment ($M \sigma $) dagegenhält.\\
-Die Durchbiegung wird durch $D(x)$ beschrieben. Sie gibt die Verschiebung eines Punktes in Abhängigkeit von seinem Abstand x zur Einspannstelle an \cite{v103_anleitung}.\\
+Die Durchbiegung wird durch $D(x)$, siehe Abbildung \ref{fig:BiegungA1}, beschrieben. Sie gibt die Verschiebung eines Punktes in Abhängigkeit von seinem Abstand x zur Einspannstelle an \cite{v103_anleitung}.\\
 \subsubsection{Herleitung der Durchbiegungsformel}
 Wir betrachten ein horizontal einseitig eingespannter Stab der Länge L mit Querschnitt Q, an dessen freiem Ende, bei x = L, eine Kraft F angreift.\\
 \paragraph{Aufstellen der Drehmomentgleichung}\mbox{}\\
@@ -53,7 +53,7 @@ Nach dem Hookeschen Gesetz gilt:\\
     \caption{Skizze zur Berechnung der Normalspannung in einem gebogenen Stab\cite{v103_anleitung}}
     \label{fig:Biegung1}
 \end{figure}
-Aus der Abbildung \ref{fig:Biegung1}kann man für die Geometrie folgendes entnehmen:\\ 
+Aus der Abbildung \ref{fig:Biegung1} kann man für die Geometrie folgendes entnehmen:\\ 
 (1) Ein winziges Stück des Stabes hat im ungebogenen Zustand die Länge $\increment x $. Beim Biegen krümmt sich dieses Stück wie ein Kreisbogen mit dem Krümmungsradius R, gemessen bis zur neutral Faser. Im Kreis gilt allgemein: Bogenlänge = Radius × Mittelpunktswinkel. Daher gilt:\\ 
 \begin{equation}
  \increment x \approx R \increment \phi \implies \increment \phi \approx \frac{\increment x}{R}
@@ -99,9 +99,9 @@ Eine Durchbiegung des Stabes lässt sich auch erzielen, indem man ihn an beiden 
     \label{fig:Biegung2}
 \end{figure}
 \paragraph{Herleitung der Formel}\mbox{}\\
-Wir betrachten einen beidseitig aufgelegten homogenen Stab der Länge L, an dessen Enden $x=0$ und $x=L$ jeweils die Auflagerkräfte $F_{A1}= F_{A2}$ nach oben wirken, während in der Mitte mit $x = \frac{L}{2}$ die Kraft F nach unten drückt. Daraus ergibt sich für die Kräfte:\\
+Wir betrachten einen beidseitig aufgelegten homogenen Stab der Länge L, an dessen Enden $x=0$ und $x=L$ jeweils die Auflagerkräfte $F_{A1}= F_{A2}$ nach oben wirken, während in der Mitte mit $x = \frac{L}{2}$ die Kraft F nach unten drückt. Daraus ergibt sich, wie in der Abbildung \ref{fig:Biegung2} erkennbar, für die Kräfte:\\
 \begin{equation}
-   F_{A1}= F_{A2} = \frac{L}{2}
+   F_{A1}= F_{A2} = \frac{F}{2}
 \end{equation}
 \paragraph{Biegemoment}\mbox{}\\
 Wir betrachten zunächst die linke Stabhälfte mit  $0 \leq x \leq \frac{L}{2}$.\\ 
@@ -152,7 +152,7 @@ kommen.\\
 \subsection{Schallgeschwindigkeit}
 \subsubsection{Zusammenhang zwischen Elastizitätsmodul E und Schallgeschwindigkeit c}
 Es gibt einen Zusammenhang zwischen den Elastizitätsmodul E und der Schallgeschwindigkeit c. Durch Messung der Schallgeschwindigkeit c, hier durch Stäbe, lässt sich der Elastizitätsmodul E bestimmen.\\
-Schall breitet sich generell in Festkörpern als Longitudinal-, Transversal-, Dehn- oder Biegewellen aus. Durch abwechselnde Dehnung und Spannung, in Längsrichtung, entstehen in einem dünnen und langen Stab elastische Longitudinalwellen. Solange der Stab deutlich länger als dick ist, hängt die Ausbreitungsgeschwindigkeit ausschließlich von Elastizitätsmodul und Dichte ab. Im Folgenden leiten wir die Gleichung her, womit dies gezeigt wird \cite{Schallwellen}.\\
+Schall breitet sich generell in Festkörpern als Longitudinal-, Transversal-, Dehn- oder Biegewellen aus. Durch abwechselnde Dehnung und Stauchung, in Längsrichtung, entstehen in einem dünnen und langen Stab elastische Longitudinalwellen. Solange der Stab deutlich länger als dick ist, hängt die Ausbreitungsgeschwindigkeit ausschließlich von Elastizitätsmodul und Dichte ab. Im Folgenden leiten wir die Gleichung her, womit dies gezeigt wird \cite{Schallwellen}.\\
 Das Phänomen der elastischen Nachwirkung, spielt in diesem Versuch keine Rolle. \\
 \subsubsection{Herleitung der Gleichung}
 \paragraph{Überlegung}\mbox{}\\
@@ -223,16 +223,5 @@ Zum Zeitpunkt $t'$ befindet sich eine bestimmte Verschiebung an der Stelle $x'$.
 So gilt: $x' - ct' = x'' -ct''$\\
 Stellt man nun die Formel nach c um ergibt sich $\frac{x''- x'}{t'' - t'} = c$\\
 Die linke Seite entspricht der zurückgelegten Strecke pro Zeit und somit ist c die Ausbreitungsgeschwindigkeit des Deformationsimpulses.\\
-\paragraph{Fazit}\mbox{}\\
 Aus der Mechanik eines schwingenden Stabes ergibt sich, dass die Schallgeschwindigkeit c allein durch das Elastizitätsmodul und seine Dichte $\rho$ bestimmt werden kann.\\
-\subsubsection{Messapparatur zur Messung der Schallgeschwindigkeit}
-Damit der Zusammenhang $E = \rho c^2$ genutzt werden kann, muss die Laufzeit eines Schallimpulses im Stab genau gemessen werden. Dieses kann man mit folgender Abbildung \ref{fig:SchallwellenA} machen:\\
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{SchallwellenA.png}
-    \caption{Schematische Darstellung einer Apparatur zur Messung der Laufzeit eines Schallimpulses in einem stabförmigen Probekörper\cite{v103_anleitung}}
-    \label{fig:SchallwellenA}
-\end{figure}
-Eine Stahlkugel schlägt links gegen den stabförmigen Probekörper und löst einen Schallimpuls aus. Im Stab breitet sich eine longitudinale Schallwelle aus. Trifft der Schallimpuls rechts ein, registriert ein Tonabnehmer die Deformation und sendet ein Signal an eine elektrische Torschufe. Die Torstufe steuert, wann die Zeitmessung beginnt und endet. Trifft das Signal zum ersten Mal ein, öffnet die Torstufe den Signalweg für die Takte eines quarzgesteuerten Zeitbasisgenerators mit einer Periodendauer von 1\unit{\micro\second} zum Impulszähler.\\
-Da $c_\text{Stab } ≫ c_\text{Luft}$ ist, wird der Impuls an den Stirnflächen überwiegend reflektiert und geht kaum in die Luft über. Beim erneuten Eintreffen rechts schließt der Impuls die Torstufe. Der Zähler zeigt die doppelte Laufzeit an. Durch Umschalten lassen sich auch Mehrfachreflexionen (z. B. zehnfach reflektierte Impulse) zur genaueren Laufzeitmessung erfassen.\\
 
