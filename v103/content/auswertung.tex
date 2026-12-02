@@ -2,20 +2,20 @@
 \label{sec:Auswertung}
 
 \subsection{Berechnung durch einseitige Auflage}
-Aus der Theorie kennen wir diese Formel für die Durchbiegung 
+Aus der Theorie gilt folgende Formel für die Durchbiegung 
 \begin{equation}
   D(x) = \frac{F}{2EI} \left( L x^2 - \frac{x^3}{3} \right) \qquad \text{für } 0 \le x \le L
   \label{eqn:Durchbiegung1}
 \end{equation}
 Dies ist eine Gerade der Form $y = k \cdot z$ mit $k = \frac{F}{2EI}$ als Steigung und $z = L x^2 - \frac{x^3}{3}$.
-Stellen wir die Steigung k um so erhalten wir die Formel für das Elastizitätsmodul.
+Durch Umstellen der Steigung k ergibt sich die Formel zur Berechnung des Elastizitätsmoduls.
 \begin{equation}
   E = \frac{F}{2 \cdot I \cdot k}
   \label{eqn:E}
 \end{equation}
 
 \subsubsection{Flächenträgheitsmoment}
-Um das Elastizitätsmodul E zu bestimmen benötigen wir die Flächenträgheitsmomente der Stäbe, welches wir mit der nachfolgenden Formel aus der Theorie berechnen können.
+Zur Bestimmung des Elastizitätsmoduls E werden die Flächenträgheitsmomente der Stäbe benötigt, welche mithilfe der nachfolgenden Formel aus der Theorie berechnet werden können.
 \begin{equation}
    I = \int_Q y^2 \, \mathrm{d}q ,
   \label{eqn:Flaechentraegheit}
@@ -27,37 +27,42 @@ Für den Stab 1 mit quadratischem Querschnitt der Kantenlänge $a$ gilt mit $\ma
       &= a \cdot \left[ \frac{y^3}{3} \right]_{-a/2}^{a/2} \nonumber \\
       &= \frac{a^4}{12}.
 \end{align}
-Setzen wir  $a = \qty{10.72(0.06)}{\milli\meter}$ \ref{sec:aBerechnung} ein so erhalten wir $ I_1 = \qty{1100,5}{\milli\meter\tothe{4}} $.
+Es wird  $a = \qty{10.72(0.06)}{\milli\meter}$ für die Kantenlänge eingesetzt. Dieser Wert wurde zuvor in \ref{eqn:aBerechnung} berechnet.
+Das Flächenträgheitsmoment ergibt sich damit zu $ I_1 = \qty{1100,5}{\milli\meter\tothe{4}} $.
 
-Die Unsicherheit bestimmen wir mit der Gaußschen Fehlerfortpflanzung.
+Die Unsicherheit werden mit der Gaußschen Fehlerfortpflanzung bestimmt.
 Da $I_1$ nur von $a$ abhängt, gilt
 \begin{align}
   \Delta I_1 &= \left|\frac{\partial I_1}{\partial a}\right| \Delta a
               = \frac{a^3}{3}\,\Delta a \notag \\
 \end{align}
-Durch einsetzen erhalten wir $\Delta I_1 = \qty{25,6}{\milli\meter\tothe{4}}$.
-Damit erhalten wir als Endergebnis $I_1 = \qty{1100(26)}{\milli\meter\tothe{4}}$. \label{sec:I1}
+Durch einsetzen ergibt sich $\Delta I_1 = \qty{25,6}{\milli\meter\tothe{4}}$.
+Damit ist das Endergebnis $I_1 = \qty{1100(26)}{\milli\meter\tothe{4}}$. \label{sec:I1}
 
 %%Gauß für
 
-Für den Stab 2 mit kreisförmigem Querschnitt vom Radius $r$ verwenden wir Polarkoordinaten mit $y = \rho \sin\varphi$ und $\mathrm{d}q = \rho \, \mathrm{d}\rho \, \mathrm{d}\varphi$:
+Für den Stab 2 mit kreisförmigem Querschnitt vom Radius $r$ werden Polarkoordinaten mit $y = \rho \sin\varphi$ und $\mathrm{d}q = \rho \, \mathrm{d}\rho \, \mathrm{d}\varphi$ verwendet:
 \begin{align}
   I_2 &= \int_0^{2\pi} \int_0^r (\rho \sin\varphi)^2 \, \rho \, \mathrm{d}\rho \, \mathrm{d}\varphi
        = \int_0^r \rho^3 \, \mathrm{d}\rho \cdot \int_0^{2\pi} \sin^2\varphi \, \mathrm{d}\varphi \nonumber \\
       &= \frac{\pi \, r^4}{4}.
 \end{align}
-Setzen wir nun $r = 0.5 \unit{\centi\meter}$ ein so erhalten wir $I_2 = \qty{4.909e-10}{\meter\tothe{4}}$.
-Der Radius ergibt sich aus dem gemessenen Durchmesser zu $r = d/2$. Nach der Gaußschen Fehlerfortpflanzung gilt $\Delta r = \left| \partial r / \partial d \right| \Delta d = \Delta d / 2$, da die Geräteunsicherheit der Schieblehre den Durchmesser betrifft und der Radius genau halb so groß ist.
+Der Radius ergibt sich aus dem gemessenen Durchmesser $ d =\qty{1}{\centi\meter} $ zu $r = d/2 = \qty{0.5}{\centi\meter}$.
+Aufgrund von möglichen Ungenauigkeiten bei der Messung wurde der Durchmesser fünfmal gemessen.
+Es kam jedoch jedes Mal genau 1cm bei dem Messen mit der Schieblehre heraus
+Es wird $r =\qty{0.5}{\centi\meter}$ eingesetzt und das Flächenträgheitsmoment wird zu $I_2 = \qty{4.909e-10}{\meter\tothe{4}}$.
+Nach der Gaußschen Fehlerfortpflanzung gilt $\Delta r = \left| \partial r / \partial d \right| \Delta d = \Delta d / 2$, da die Geräteunsicherheit der Schieblehre den Durchmesser betrifft und der Radius genau halb so groß ist.
 Die Unsicherheit des Radius ist daher mit $\Delta r = \qty{0.025}{\milli\meter}$ halb so groß wie die des Durchmessers.
-Die Unsicherheit bestimmen wir mit der Gaußschen Fehlerfortpflanzung. Da $I_2$ nur von $r$ abhängt, gilt
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung bestimmt. Da $I_2$ nur von $r$ abhängt, gilt
 \begin{align}
   \Delta I_2 &= \left| \frac{\partial I_2}{\partial r} \right| \Delta r = \pi \, r^3 \, \Delta r \nonumber \\
 \end{align}
-Durch einsetzen erhalten wir $\Delta I_2 = \qty{9.82e-12}{\meter\tothe{4}} $.
-Damit erhalten wir als Endergebnis $I_2 = \qty{490.9(9.8)}{\milli\meter\tothe{4}}$.
+Durch einsetzen ergibt sich $\Delta I_2 = \qty{9.82e-12}{\meter\tothe{4}} $.
+Damit wird das Endergebnis zu $I_2 = \qty{490.9(9.8)}{\milli\meter\tothe{4}}$.
 
 \subsubsection{Bestimmung der Steigung k}
-Für die tatsächliche Durchbiegung D bestimmen wir die Differenz zwischen $D_0$ und $D_M$.
+Für die tatsächliche Durchbiegung D wird die Differenz zwischen $D_0$ und $D_M$ bestimmt.
+Die Länge $L$ der Stäbe ist hierbei $L=\qty{60}{\centi\meter}$.
 \begin{table}[H]
 \centering
 \caption{Messwerte der Durchbiegung bei einseitiger Einspannung für den ersten Stab}
@@ -82,7 +87,7 @@ x /\unit{\centi\meter} & D_0 /\unit{\milli\meter} & D_M /\unit{\milli\meter} & D
 \bottomrule
 \end{tblr}
 \end{table}
-Der Wert für $x= 45 \unit{\centi\meter}$ fällt weg, da der Messbereich der Messuhr überschritten wurde und uns nur noch $D_M = 0$ angezeigt wurde.
+Der Wert für $x=\qty{45}{\centi\meter}$ fällt weg, da der Messbereich der Messuhr überschritten wurde und nur noch $D_M = 0$ angezeigt wurde.
 
 \begin{table}[H]
 \centering
@@ -109,7 +114,7 @@ x /\unit{\centi\meter} & D_0 /\unit{\milli\meter} & D_M /\unit{\milli\meter} & D
 \end{table}
 
 %% python programmierung
-Mit Python wird nun eine lineare Regression durchgeführt und diese graphisch dargestellt um die Steigung k zu bestimmen. Der dafür verwendete Python Code findet man im Anhang.
+Mit Python wird nun eine lineare Regression durchgeführt mit den Werten aus der Tabelle \ref{tab:Durchbiegung1} und der Tabelle \ref{tab:Durchbiegung2} . Diese werden graphisch dargestellt um die Steigung k zu bestimmen. Der dafür verwendete Python Code ist im Anhang.
 
 \begin{figure}[H]
   \centering
@@ -125,11 +130,11 @@ Mit Python wird nun eine lineare Regression durchgeführt und diese graphisch da
   \label{fig:Fit2}
 \end{figure}
 
-Aus der linearen Ausgleichsrechnung ergibt sich für den ersten Stab 
+Aus der Grafik \ref{fig:Fit1} zur linearen Ausgleichsrechnung ergibt sich für den ersten Stab 
 \begin{equation}
   k_1 = \left( \num{0.07890} \pm \num{0.00006} \right) \unit{\per\meter\squared}
 \end{equation}
-und für den zweiten Stab
+und für den zweiten Stab ergibt sich aus der Grafik \ref{fig:Fit2}
 \begin{equation}
   k_2 = \left( \num{0.06810} \pm \num{0.00006} \right) \unit{\per\meter\squared}.
 \end{equation}
@@ -140,7 +145,7 @@ Mit $F = M g$, wobei $M$ die angehängte Masse ist, folgt aus \ref{eqn:E}
 \begin{equation}
   E = \frac{M \cdot g}{2 \cdot I \cdot k}.
 \end{equation}
-Das angehängte Gewicht hat eine Masse von $M = 1054.2g$.
+Das angehängte Gewicht hat eine Masse von $M = \qty{1054.2}{\gram}$.
 %% Gauß für die Formel mit den Fehlern
 Mit $M = \qty{1054,2}{\gram}$ und $g = \qty{9,81}{\meter\per\second\squared}$ folgt
 \begin{align}
@@ -180,7 +185,7 @@ und für die rechte Hälfte
   D(x) = \frac{F}{48\,E\,I}\left(4x^3 - 12Lx^2 + 9L^2x - L^3\right)
   \qquad \text{für } \frac{L}{2} \le x \le L.
 \end{equation}
-Dabei ist $L$ der Abstand der Auflager und entspricht $L = 55 \unit{\centi\meter}$. \\
+Dabei ist $L$ der Abstand der Auflager und entspricht $L = \qty{55}{\centi\meter}$. \\
 Dies ist jeweils eine Gerade der Form $D = k \cdot z$ mit
 \begin{equation}
   k = \frac{F}{48 \cdot E \cdot I},
@@ -216,39 +221,39 @@ Umstellen nach dem Elastizitätsmodul liefert mit $F = M g$
   \end{tabular}
 \end{table}
 
-Mit Python wird nun eine lineare Regression durchgeführt und diese graphisch dargestellt um die Steigung k zu bestimmen. Man muss beachten, dass der Fit durch den Ursprung gehen muss, da nach der Formel aus der Theorie $D(0)=0$ gilt. Der dafür verwendete Python Code findet man im Anhang.
+Mit Python wird nun eine lineare Regression durchgeführt mit den werten aus der Tabelle \ref{tab:zweiseitig} und diese graphisch dargestellt um die Steigung k zu bestimmen. Der Fit muss durch den Ursprung gehen, da nach der Formel aus der Theorie $D(0)=0$ gilt. Der dafür verwendete Python Code ist im Anhang.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{zweiseitig_3.pdf}
   \caption{Durchbiegung $D$ links in Abhängigkeit von $ z = 3L^2x - 4x^3$.}
-  \label{fig:Fit1}
+  \label{fig:Fit11}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{zweiseitig_4.pdf}
   \caption{Durchbiegung $D$ rechts in Abhängigkeit von $z = 4x^3 - 12Lx^2 + 9L^2x - L^3$.}
-  \label{fig:Fit2}
+  \label{fig:Fit22}
 \end{figure}
 
 \subsubsection{Berechnung Elastizitätsmodul} 
-Wir übernehmen das Flächenträgheitsmoment $I_1 = \qty{1100(26)}{\milli\meter\tothe{4}}$ von \ref{sec:I1} da es sich um den gleichen Stab handelt.
-Nun haben wir alle Werte die wir benötigen um das Elastizitätsmodul zu berechnen. 
-Das angehängte Gewicht hat eine Masse $M = 1054.2g$.
+Das Flächenträgheitsmoment $I_1 = \qty{1100(26)}{\milli\meter\tothe{4}}$ von \ref{sec:I1} wird übernommen, da es sich um den gleichen Stab handelt.
+Nun wurden alle Werte berechnet, die benötigt werden um das Elastizitätsmodul zu berechnen. 
+Das angehängte Gewicht hat eine Masse $M = \qty{1054.2}{\gram}$.
 \begin{equation}
   E = \frac{M g}{48 \cdot I \cdot k}.
 \end{equation}
-Durch einsetzen folgt für die linke Seite mit $k_\text{links} = (0{,}00125 \pm 0{,}00003)\,\si{m^{-2}}$
+Durch einsetzen folgt für die linke Seite mit $k_\text{links} = (0{,}00125 \pm 0{,}00003)\,\si{m^{-2}}$  aus Abbildung \ref{fig:Fit11}
 \begin{equation}
     E_\text{links} = \SI{156,6}{GPa}
 \end{equation}
-und für die rechte Seite mit $k_\text{rechts} = (0{,}00212 \pm 0{,}00003)\,\si{m^{-2}}$
+und für die rechte Seite mit $k_\text{rechts} = (0{,}00212 \pm 0{,}00003)\,\si{m^{-2}}$ aus Abbildung \ref{fig:Fit22}
 \begin{equation}
     E_\text{rechts} = \SI{92,3}{GPa}.
 \end{equation}
-Die Unsicherheit bestimmen wir mit der Gaußschen Fehlerfortpflanzung. 
-Dafür bilden wir die partiellen Ableitungen und erhalten die folgende Formel
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung bestimmt. 
+Dafür werden die partiellen Ableitungen gebildet und es ergibt sich die folgende Formel
 \begin{equation}
     \Delta E = \sqrt{\left(\frac{g\,\Delta M}{48 I k}\right)^2
     + \left(\frac{M g\,\Delta I}{48 I^2 k}\right)^2
@@ -263,18 +268,19 @@ Der Beitrag von $\Delta M$ ist gegenüber den anderen Termen vernachlässigbar.
 
 
 \subsection{Berechnung mit Schallgeschwindigkeit}
-Um mit Hilfe der Schallgeschwindigkeit das Elastizitätsmodul der zwei verschiedenen Stäbe zu bestimmen müssen wir zunächst die Dichte berechnen.\\
+Um mit Hilfe der Schallgeschwindigkeit das Elastizitätsmodul der zwei verschiedenen Stäbe zu bestimmen muss zunächst die Dichte berechnet werden.\\
 Die Formel für die Dichte lautet wie folgt: 
 \begin{equation}
   \rho = \frac{m}{V}
   \label{eqn:Dichte}
 \end{equation}
+Dabei ist $\rho$ die Dichte, $m$ die Masse des verwendeten Stabs und $V$ das Volumen.
 
 \subsubsection{ Dichte des ersten Stabes}
 \label{sec:Stab1}
-Für den quadratischen silbernen Stab haben wir die Länge $l = \qty{60(0.1)}{\centi\meter}$ und das Gewicht $m = \qty{167.5(0.1)}{\gram}$ gemessen.\\
-Aufgrund der Skalierung verwenden wir für das Maßband die Geräteunsicherheit von $1 \unit{\milli\meter}$. Für die Waage war eine Geräteunsicherheit von $d = \qty{0.1}{\gram}$ angegeben.\\
-Für die Kantenlänge a haben wir mehrere Messungen durchgeführt und die nachfolgende Tabelle \ref{tab:Kantenlange} erhalten.
+Für den quadratischen silbernen Stab wurde die Länge $l = \qty{60(0.1)}{\centi\meter}$ und das Gewicht $m = \qty{167.5(0.1)}{\gram}$ gemessen.\\
+Aufgrund der Skalierung wird für das Maßband die Geräteunsicherheit von $\qty{1}{\milli\meter}$ verwendet. Für die Waage war eine Geräteunsicherheit von $d = \qty{0.1}{\gram}$ angegeben.\\
+Für die Kantenlänge a wurden mehrere Messungen durchgeführt und in der nachfolgenden Tabelle \ref{tab:Kantenlange} dargestellt.
 \begin{table}[H]
 \centering
 \caption{Messwerte Kantenlänge}
@@ -295,7 +301,7 @@ row{1} = {guard, mode=math},
 \bottomrule
 \end{tblr}
 \end{table}
-Die Geräteunsicherheit bei der verwendeten Schiebelehre beträgt $0.05 \unit{\milli\meter}$.\\
+Die Geräteunsicherheit bei der verwendeten Schiebelehre beträgt $\qty{0.05}{\milli\meter}$.\\
 % Erwartungswert und standardabweichung vom mittelwert noch berechnen, kombinierter fehler berechnen mit der geräteunsicherheit
 Der Mittelwert der $n = 5$ Messungen der Kantenlänge ergibt sich aus
 \begin{align}
@@ -317,7 +323,7 @@ Eingesetzt folgt
       &= \qty{0.0374}{\milli\meter}.
 \end{align}
 
-Die Geräteunsicherheit der Schieblehre beträgt $\Delta a_\text{Gerät} = \qty{0.05}{\milli\meter}$. Nun berechnen wir mit der Geräteunsicherheit der Schiebelehre die kombinierte Unsicherheit
+Die Geräteunsicherheit der Schieblehre beträgt $\Delta a_\text{Gerät} = \qty{0.05}{\milli\meter}$. Nun wird mit der Geräteunsicherheit der Schiebelehre die kombinierte Unsicherheit berechnet.
 \begin{align}
   \Delta a &= \sqrt{\sigma_{\bar{a}}^2 + \Delta a_\text{Gerät}^2} \nonumber \\
            &= \sqrt{\left( \qty{0.0374}{\milli\meter} \right)^2 + \left( \qty{0.05}{\milli\meter} \right)^2} \nonumber \\
@@ -325,23 +331,23 @@ Die Geräteunsicherheit der Schieblehre beträgt $\Delta a_\text{Gerät} = \qty{
 \end{align}
 
 Damit lautet das Endergebnis für die Kantenlänge
-\label{sec:aBerechnung}
 \begin{equation}
   a = \qty{10.72(0.06)}{\milli\meter}.
+  \label{eqn:aBerechnung}
 \end{equation}
 %%
 Für das Volumen des zweiten Stabes gilt folgende Formel
 \begin{equation}
   V_2 = a^2 \cdot l
 \end{equation}
-Setzen wir die Formel für das Volumen in \ref{eqn:Dichte} ein so erhalten wir
+Wird die Formel für das Volumen in \ref{eqn:Dichte} eingesetzt so ergibt sich
 \begin{equation}
   \rho = \frac{m}{a^2 \cdot l}
   \label{eqn:Dichte1}
 \end{equation}
-Mit dieser Formel \ref{eqn:Dichte1} erhalten wir für die Dichte des ersten Stabes den Wert $ \rho_1 \approx \qty{2.43}{\gram\per\centi\metre\cubed}$.\\
+Mit dieser Formel \ref{eqn:Dichte1} ergibt sich für die Dichte des ersten Stabes den Wert $ \rho_1 \approx \qty{2.43}{\gram\per\centi\metre\cubed}$.\\
 %%
-Nun verwenden wir die Gaußsche Fehlerfortpflanzung, um die Unsicherheit unserer berechneten Dichte zu bestimmen.
+Nun wird die Gaußsche Fehlerfortpflanzung verwendet, um die Unsicherheit der berechneten Dichte zu bestimmen.
 %\begin{equation}
 %  \Delta\rho = \sqrt{
 %    \left( \frac{\partial \rho}{\partial m} \, \Delta m \right)^2 +
@@ -350,7 +356,7 @@ Nun verwenden wir die Gaußsche Fehlerfortpflanzung, um die Unsicherheit unserer
  % }
  % \label{eqn:Gauss1}
 %\end{equation}
-Durch berechnen der partiellen Ableitungen erhalten wir die folgende Formel
+Durch berechnen der partiellen Ableitungen ergibt sich die folgende Formel
 \begin{equation}
   \Delta\rho = \sqrt{
     \left( \frac{\Delta m}{a^2 l} \right)^2 +
@@ -359,24 +365,24 @@ Durch berechnen der partiellen Ableitungen erhalten wir die folgende Formel
   }
 \end{equation}
 
-Durch einsetzen unserer Werte erhalten wir $\Delta\rho_1 = \qty{0.0286}{\gram\per\centi\metre\cubed}$ und für die Dichte letztendlich den Wert $\rho_1 = \qty{2.43(0.03)}{\gram\per\centi\metre\cubed}$.\\
-Unsere berechnete Dichte lässt darauf schließen, dass der Stab wahrscheinlich aus einer Aluminium-Legierung ist, da Aluminium die Dichte $ \rho = \qty{2.7}{\gram\per\centi\metre\cubed}$ besitzt.
+Durch einsetzen der Werte ergibt sich $\Delta\rho_1 = \qty{0.0286}{\gram\per\centi\metre\cubed}$ und für die Dichte letztendlich der Wert $\rho_1 = \qty{2.43(0.03)}{\gram\per\centi\metre\cubed}$.\\
+Die berechnete Dichte lässt darauf schließen, dass der Stab wahrscheinlich aus einer Aluminium-Legierung ist, da Aluminium die Dichte $ \rho = \qty{2.7}{\gram\per\centi\metre\cubed}$ besitzt.
 %%
 \subsubsection{Dichte des zweiten Stabes}
-Für den kupferfarbene runden Stab haben wir die Länge $l = \qty{59(0.1)}{\centi\meter}$ , das Gewicht $m = \qty{412(0.1)}{\gram}$ und den Durchmesser als $d = \qty{10(0.05)}{\milli\meter}$ bestimmt. Aufgrund von möglichen Ungenauigkeiten bei der Messung haben wir den Durchmesser fünfmal gemessen.
-Es kam jedoch jedes Mal genau 1cm bei dem Messen mit der Schieblehre heraus. Da dieselben Geräte verwendet wurden sind die Geräteunsicherheiten gleich wie bei dem ersten Stab \ref{sec:Stab1}.
+Für den kupferfarbene runden Stab wurde die Länge $l = \qty{59(0.1)}{\centi\meter}$ , das Gewicht $m = \qty{412(0.1)}{\gram}$ und der Durchmesser als $d = \qty{10(0.05)}{\milli\meter}$ bestimmt. Aufgrund von möglichen Ungenauigkeiten bei der Messung wurde der Durchmesser fünfmal gemessen.
+Es kam jedoch jedes Mal genau $ \qty{1}{\centi\meter}$ bei dem Messen mit der Schieblehre heraus. Da dieselben Geräte verwendet wurden sind die Geräteunsicherheiten gleich wie bei dem ersten Stab \ref{sec:Stab1}.
 Da es sich um einen kreisförmigen Querschnitt handelt lässt sich das Volumen mit der folgenden Formel berchnen:
 \begin{equation}
   V_2 = \pi r^2 \cdot l
 \end{equation}
-Setzten wir die Formel für das Volumen in \ref{eqn:Dichte} ein so erhalten wir
+Die Formel für das Volumen wird in \ref{eqn:Dichte} eingesetzt und es ergibt sich die folgende Formel
 \begin{equation}
   \rho = \frac{m}{\pi r^2 \cdot l}
   \label{eqn:Dichte2}
 \end{equation}
-Mit dieser Formel \ref{eqn:Dichte2} erhalten wir für die Dichte des zweiten Stabes den Wert $ \rho_2 = \frac{1648}{59\pi}\,\si{\gram\per\centi\metre\cubed} \approx \qty{8.9}{\gram\per\centi\metre\cubed} $.
+Mit dieser Formel \ref{eqn:Dichte2} ergibt sich für die Dichte des zweiten Stabes der Wert $ \rho_2 = \frac{1648}{59\pi}\,\si{\gram\per\centi\metre\cubed} \approx \qty{8.9}{\gram\per\centi\metre\cubed} $.
 
-Nun verwenden wir erneut die Gaußsche Fehlerfortpflanzung um die Unsicherheit unserer berechneten Dichte zu bestimmen.
+Nun wird erneut die Gaußsche Fehlerfortpflanzung verwendet um die Unsicherheit der berechneten Dichte zu bestimmen.
 
 \begin{equation}
   \Delta\rho = \sqrt{
@@ -385,8 +391,8 @@ Nun verwenden wir erneut die Gaußsche Fehlerfortpflanzung um die Unsicherheit u
     \left( \frac{m \, \Delta l}{\pi r^2 l^2} \right)^2
   }
 \end{equation}
-Durch einsetzten unserer Werte erhalten wir $\Delta\rho = \qty{0.089}{\gram\per\centi\metre\cubed}$ für die Dichte letztendlich den Wert $\rho = \qty{8.9(0.09)}{\gram\per\centi\metre\cubed}$.
-Unsere berechnete Dichte lässt darauf schließen, dass der Stab wahrscheinlich aus Kupfer ist, da Kupfer die Dichte $ \rho = \qty{8.96}{\gram\per\centi\metre\cubed}$ besitzt.
+Durch einsetzten der Werte ergibt sich $\Delta\rho = \qty{0.089}{\gram\per\centi\metre\cubed}$ und für die Dichte letztendlich der Wert $\rho = \qty{8.9(0.09)}{\gram\per\centi\metre\cubed}$.
+Die berechnete Dichte lässt darauf schließen, dass der Stab wahrscheinlich aus Kupfer ist, da Kupfer die Dichte $ \rho = \qty{8.96}{\gram\per\centi\metre\cubed}$ besitzt.
 
 \subsubsection{Laufzeitmessung}
 Um die Schallgeschwindigkeit c zu bestimmen wurden pro Stab jeweils 10 Messungen durchgeführt \ref{sec:DurchführungSchall}.
@@ -481,23 +487,22 @@ Da bei uns eine Messung 10 Impulsen entspricht ergibt sich die folgende Formel:
 \end{equation}
 
 \subsubsection{Berechnung Elastizitätsmodul}
-
-Aus der Theorie wissen wir dass diese Formel gilt: 
+Nach der Theorie gilt folgende Formel:
 \begin{equation}
   c = \sqrt{\frac{E}{\rho}}
 \end{equation}
-Durch umstellen erhalten wir: 
+Durch umstellen ergibt sich: 
 \begin{equation}
   E = \rho \cdot c^2
   \label{eqn:Eformel}
 \end{equation}
 
-Setzen wir die Schallgeschwindigkeit \ref{eqn:Schall} in \ref{eqn:Eformel} ein so erhalten wir: 
+Die Schallgeschwindigkeit \ref{eqn:Schall} wird in \ref{eqn:Eformel} eingesetzt wodurch sich das folgende ergibt: 
 \begin{equation}
   E = \rho \cdot \left( \frac{20 \cdot l}{t} \right)^2
   \label{eqn:Eformel2}
 \end{equation}
-Dies ist unsere fertige Formel zum berechnen des Elastizitätsmodul mit Hilfe der Schallgeschwindigkeit.
+Dies ist die fertige Formel zum berechnen des Elastizitätsmodul mit Hilfe der Schallgeschwindigkeit.
 %%
 
 Für Stab 1 mit $\rho_1 = \left( \num{2429} \pm \num{30} \right) \unit{\kilo\gram\per\meter\cubed}$, $l_1 = \left( \num{0.600} \pm \num{0.001} \right) \unit{\meter}$ und $\bar t_1 = \left( \num{2357e-6} \pm \num{40e-6} \right) \unit{\second}$ folgt
@@ -511,7 +516,7 @@ Für Stab 2 mit $\rho_2 = \left( \num{8891} \pm \num{90} \right) \unit{\kilo\gra
 \end{align}
 
 %Unsicherheiten
-Nun verwenden wir die Gaußsche Fehlerfortpflanzung, um die Unsicherheit des Elastizitätsmoduls zu bestimmen.
+Nun wird die Gaußsche Fehlerfortpflanzung verwendet, um die Unsicherheit des Elastizitätsmoduls zu bestimmen.
 \begin{equation}
   \Delta E = \sqrt{
     \left( \frac{400\,l^2}{t^2} \, \Delta\rho \right)^2 +
@@ -521,7 +526,7 @@ Nun verwenden wir die Gaußsche Fehlerfortpflanzung, um die Unsicherheit des Ela
   \label{eqn:GaussE2}
 \end{equation}
 
-Für Stab 1 mit $\rho_1 = \left( \num{2429} \pm \num{30} \right) \unit{\kilo\gram\per\meter\cubed}$, $l_1 = \left( \num{0.600} \pm \num{0.001} \right) \unit{\meter}$ und $t_1 = \left( \num{2357e-6} \pm \num{40e-6} \right) \unit{\second}$ erhalten wir durch einsetzen der Werte in \ref{eqn:GaussE2}
+Für Stab 1 mit $\rho_1 = \left( \num{2429} \pm \num{30} \right) \unit{\kilo\gram\per\meter\cubed}$, $l_1 = \left( \num{0.600} \pm \num{0.001} \right) \unit{\meter}$ und $t_1 = \left( \num{2357e-6} \pm \num{40e-6} \right) \unit{\second}$ ergibt sich durch einsetzen der Werte in \ref{eqn:GaussE2}
 $E_1 = \left( \num{63.0} \pm \num{2.3} \right) \unit{\giga\pascal}$.
 
-Für Stab 2 mit $\rho_2 = \left( \num{8891} \pm \num{90} \right) \unit{\kilo\gram\per\meter\cubed}$, $l_2 = \left( \num{0.590} \pm \num{0.001} \right) \unit{\meter}$ und $t_2 = \left( \num{2904e-6} \pm \num{46e-6} \right) \unit{\second}$ erhalten wir $E_2 = \left( \num{146.8} \pm \num{4.9} \right) \unit{\giga\pascal}$.
+Für Stab 2 mit $\rho_2 = \left( \num{8891} \pm \num{90} \right) \unit{\kilo\gram\per\meter\cubed}$, $l_2 = \left( \num{0.590} \pm \num{0.001} \right) \unit{\meter}$ und $t_2 = \left( \num{2904e-6} \pm \num{46e-6} \right) \unit{\second}$ ergibt sich $E_2 = \left( \num{146.8} \pm \num{4.9} \right) \unit{\giga\pascal}$.
