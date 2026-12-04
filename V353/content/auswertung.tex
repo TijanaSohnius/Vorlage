@@ -1,11 +1,176 @@
 \section{Auswertung}
 \label{sec:Auswertung}
 
-\begin{figure}[htbp]
+\subsection{Bestimmung der Zeitkonstante eines RC-Gliedes}
+Zur Bestimmung der Zeitkonstante $\tau$ unter einer anliegenden Rechteckspannung bei einer Frequenz von $f = 540 \unit{\hertz}$ werden dem Thermodruck Wertepaare $(t, U_C)$ entnommen, siehe Tabelle \ref{tab:messwerte1}. Um das exponentielle Entladungsgesetz
+\begin{equation}
+    U_C(t) = U_0 \cdot \mathrm{e}^{-\frac{t}{RC}} 
+\end{equation}
+zu linearisieren, wird die Gleichung auf den Maximalwert $U_{\max}$ normiert und anschließend beidseitig logarithmiert. Daraus ergibt sich der lineare Zusammenhang
+\begin{equation}
+    Y_i = \ln\left(\frac{U_{C,i}}{U_{\max}}\right) 
+\end{equation}
+sodass die Messdaten in einem halblogarithmischen Diagramm aufgetragen und mittels linearer Ausgleichsrechnung ausgewertet werden können. 
+
+\paragraph{Fehlerfortpflanzung}\mbox{}\\
+Die Unsicherheiten der logarithmierten, normierten Spannungswerte $Y_i$ werden mithilfe der Gauß'schen Fehlerfortpflanzung nach der Beziehung
+\begin{equation}
+    \Delta Y_i = \Delta U \sqrt{\frac{1}{U_{C,i}^2} + \frac{1}{U_{\max}^2}}
+\end{equation}
+berechnet, wobei $\Delta U = 0,1 \unit{\volt}$ und $U_{\max} = 3,6 \unit{\volt}$ betragen. Die erfassten Messdaten sowie die berechneten Größen sind in Tabelle \ref{tab:messwerte1} zusammengefasst.
+
+\paragraph{Messdaten}\mbox{}\\
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}ccccc@{}}
+        \toprule
+        Zeit $t / \unit{\micro\second}$ & Spannung $U_C / \unit{\volt}$ & Normierung $\frac{U_C}{U_{\max}}$ & $Y = \ln\left(\frac{U_C}{U_{\max}}\right)$ & $\Delta Y$ \\
+        \midrule
+        $0   \pm  1$   & $3{,}60 \pm 0{,}10$ & $1{,}00$ & $0{,}00$  & $0{,}04$ \\
+        $25  \pm 1$    & $1{,}90 \pm 0{,}10$ & $0{,}53$ & $-0{,}63$ & $0{,}06$ \\
+        $37,5\pm 1$    & $1{,}60 \pm 0{,}10$ & $0{,}44$ & $-0{,}82$ & $0{,}07$ \\
+        $50  \pm 1$    & $1{,}15 \pm 0{,}10$ & $0{,}32$ & $-1{,}14$ & $0{,}09$ \\
+        $62,5\pm 1$    & $0{,}90 \pm 0{,}10$ & $0{,}25$ & $-1{,}39$ & $0{,}11$ \\
+        $75  \pm 1$    & $0{,}65 \pm 0{,}10$ & $0{,}18$ & $-1{,}71$ & $0{,}16$ \\
+        $100 \pm 1$    & $0{,}40 \pm 0{,}10$ & $0{,}11$ & $-2{,}21$ & $0{,}25$ \\
+        $125 \pm 1$    & $0{,}20 \pm 0{,}10$ & $0{,}06$ & $-2{,}84$ & $0{,}50$ \\
+        $150 \pm 1$    & $0{,}10 \pm 0{,}10$ & $0{,}03$ & $-3{,}51$ & $1{,}00$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Messwerte der Kondensatorspannung $U_C$ in Abhängigkeit von der Zeit $t$ sowie die normierten und logarithmierten Größen.}
+    \label{tab:messwerte1}
+\end{table}
+
+\paragraph{Berechnung der Zeitkonstante}\mbox{}\\
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{diagramm_aufgabe_a_pcov.png}
     \caption{Halblogarithmische Darstellung der Kondensatorentladung mit Ausgleichsgerade.}
     \label{fig:aufgabe_a}
 \end{figure}
+Aus der linearen Regression, deren Fehlerrechnung computergestützt mithilfe von Python durchgeführt wurde, wird für die allgemeine Exponentialfunktion $Q(t) = \mathrm{e}^{at}$ eine Steigung von $ a = (-0,02341 \pm 0,00062)\unit{\per\micro\second}$ ermittelt. Über den Zusammenhang $\tau = RC = -\frac{1}{a}$ berechnet sich die Zeitkonstante zu
+\begin{equation}
+    \tau = -\frac{1}{(-0,02341 \unit{\per\micro\second})} = 42,72 \unit{\micro\second}
+\end{equation}
+Die zugehörige Messunsicherheit wird ebenfalls mittels Gauß'scher Fehlerfortpflanzung bestimmt:
+\begin{equation}
+    \Delta \tau = \frac{\Delta a}{a^2} = 0,85 \unit{\micro\second} 
+\end{equation}
+Als Endergebnis für die Zeitkonstante des untersuchten RC-Gliedes ergibt sich somit:
+\begin{equation}
+    \tau = (42,72 \pm 0,85) \unit{\micro\second} = (0,04272 \pm 0,00085) \unit{\milli\second}
+\end{equation}
 
+\subsection{Amplitude in Abhängigkeit von der Frequenz}
+Aus der Übertragungsfunktion ergibt sich mit der Kreisfrequenz $\omega = 2\pi\nu$ für die relative Amplitude $A_{\mathrm{R}}(\nu)$:
+\begin{equation}
+    A_{\mathrm{R}}(\nu) = \frac{A(\nu)}{U_0} = \frac{1}{\sqrt{1 + (2\pi\nu R C)^2}}
+\end{equation}
+wobei $\frac{A(\nu)}{U_0}$ die relative Amplitude darstellt. Bei niedrigen Frequenzen , hier $40 \unit{\hertz}$ und $100 \unit{\hertz}$, bleibt die gemessene Ausgangsamplitude konstant und entspricht somit der Generatorspannungsamplitude $U_0 = (1,75 \pm 0,1 \unit{\volt})$\\
+Die Messunsicherheit $\Delta A_{\mathrm{R}, i}$ der jeweiligen relativen Amplitude $A_{\mathrm{R}, i}$ wird mittels der Gaußschen Fehlerfortpflanzung berechnet:
+\begin{equation}
+    \Delta A_{\mathrm{R}, i} = A_{\mathrm{R}, i} \sqrt{ \left( \frac{\Delta A}{A_i} \right)^2 + \left( \frac{\Delta U_0}{U_0} \right)^2 }
+\end{equation}
+Zur Auswertung werden die Messdwerte in einem halblogarithmischen Diagramm dargestellt, wobei auf der x-Achse der $\ln(\nu)$ verwendet wird. Mit der Substitution $x = \ln(\nu)$ bzw. $\nu = \mathrm{e}^x$ sowie der Zeitkonstanten $\tau = RC$ ergibt sich für die Anpassungsfunktion:
+\begin{equation}
+    f(x) = \frac{1}{\sqrt{1 + (2\pi \mathrm{e}^x \tau)^2}}
+\end{equation}
+
+\paragraph{Messdaten}\mbox{}\\
+In Tabelle~\ref{tab:messdaten2} sind die gemessenen Frequenzen $\nu$, die zugehörigen logarithmierten Werte $\ln(\nu / \text{Hz})$, die gemessenen Amplituden $A$ sowie die daraus berechneten Relativamplituden $A_R$ samt ihrer Unsicherheiten $\Delta A_R$ aufgeführt.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{r c c c c}
+        \toprule
+        \textbf{Frequenz $\unit{\hertz}$} & $\ln(\nu)$ & \textbf{Amplitude / $\unit{\volt}$} & \textbf{Relativamplitude $A_R$} & \textbf{Unsicherheit $\Delta A_R$} \\
+        \midrule
+        40     & 3,69 & $1,75 \pm 0,10$ & 1,00 & 0,081 \\
+        100    & 4,61 & $1,75 \pm 0,10$ & 1,00 & 0,081 \\
+        200    & 5,30 & $1,70 \pm 0,10$ & 0,97 & 0,080 \\
+        400    & 6,00 & $1,60 \pm 0,10$ & 0,91 & 0,077 \\
+        600    & 6,40 & $1,50 \pm 0,10$ & 0,86 & 0,075 \\
+        800    & 6,69 & $1,45 \pm 0,10$ & 0,83 & 0,074 \\
+        1000   & 6,91 & $1,35 \pm 0,10$ & 0,77 & 0,072 \\
+        2000   & 7,60 & $0,90 \pm 0,10$ & 0,51 & 0,064 \\
+        4000   & 8,29 & $0,55 \pm 0,10$ & 0,31 & 0,060 \\
+        6000   & 8,70 & $0,45 \pm 0,10$ & 0,26 & 0,059 \\
+        8000   & 8,99 & $0,25 \pm 0,10$ & 0,14 & 0,058 \\
+        10000  & 9,21 & $0,25 \pm 0,10$ & 0,14 & 0,058 \\
+        20000  & 9,90 & $0,10 \pm 0,10$ & 0,06 & 0,057 \\
+        30000  & --   & nicht messbar   & --   & --    \\
+        40000  & --   & nicht messbar   & --   & --    \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mess- und Auswertungsdaten zur Bestimmung des Frequenzgangs.}
+    \label{tab:messdaten2}
+\end{table}
+
+\paragraph{Auswertung und Ergebnis}\mbox{}\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{diagramm_aufgabe_b_direkt.png}
+    \caption{Frequenzabhängigkeit der Relativamplitude $A(\nu)/U_0$ aufgetragen über $\ln(\nu/\mathrm{Hz})$ mit Ausgleichskurve nach Gleichung~(13) (Aufgabe~b).}
+    \label{fig:aufgabe_b}
+\end{figure}
+Mithilfe der Methode der kleinsten Quadrate (\texttt{curve\_fit} in Python) werden verschiedene Werte für den Parameter $\tau$ getestet, bis die Theoriekurve $f(x)$ optimal an die 13 auswertbaren Messpunkte angepasst ist. Der Parameterwert mit der besten Übereinstimmung liefert das gesuchte Ergebnis für die Zeitkonstante einschließlich der aus der Kovarianzmatrix ermittelten Standardunsicherheit:
+
+\begin{equation}
+    \tau = (131,3 \pm 3,9) \unit{\micro\second} = (0,1313 \pm 0,0039)\unit{\milli\second} 
+\end{equation}
+
+\subsection{Bestimmung der Phasenverschiebung}
+Nach Gleichung x der Versuchsanleitung ergibt sich für die Frequenzabhängigkeit der Phasenverschiebung $\varphi(\nu)$ zwischen Generator- und Kondensatorspannung mit $\omega = 2\pi\nu$ und $\tau = RC$:
+\begin{equation}
+    \varphi(\nu) = -\arctan(2\pi \nu \tau)
+\end{equation}
+Experimentell wird die Phasenverschiebung über den zeitlichen Abstand $a$ beider Spannungen am Zweikanal-Oszilloskop im Verhältnis zur Periodendauer $b = T = \frac{1}{\nu}$ bestimmt:
+\begin{equation}
+    \varphi = \frac{a}{b} \cdot 2\pi = a \cdot \nu \cdot 2\pi
+\end{equation}
+Da die Frequenz $\nu$ am Generator präzise eingestellt wird und ihre Unsicherheit vernachlässigbar ist, folgt für die Unsicherheit $\Delta\varphi$ der Phasenverschiebung nach der Gaußschen Fehlerfortpflanzung:
+\begin{equation}
+    \Delta\varphi = \Delta a \cdot \nu \cdot 2\pi
+\end{equation}
+
+\paragraph{Messdaten}\mbox{}\\
+In der Tabelle \ref{tab:Messdaten3} sind die eingestellten Frequenzen $\nu$, die logarithmierten Werte $\ln(\nu)$, der gemessene zeitliche Versatz $a$ der Nulldurchgänge sowie die daraus berechneten Phasenverschiebungen $\varphi$ im Bogenmaß samt ihrer Unsicherheiten $\Delta\varphi$ zusammengefasst. Bei niedrigen Frequenzen ($40\,\text{Hz}$ und $100\,\text{Hz}$) war kein zeitlicher Versatz ablesbar ($a = 0$).
+\begin{table}[H]
+    \centering
+    \caption{Mess- und Auswertungsdaten zur Bestimmung der Phasenverschiebung $\varphi$.}
+    \label{tab:Messdaten3}
+    \vspace{0.2cm}
+    \begin{tabular}{r c c c c}
+        \toprule
+        \textbf{Frequenz/ $\unit{\hertz}$} & $\ln(\nu /\unit{\hertz} )$ & \textbf{Versatz $a$ / $\unit{\milli\second}$} & \textbf{Phase $\varphi$ / rad} & \textbf{Unsicherheit $\Delta\varphi$ / rad} \\
+        \midrule
+        40     & 3,69 & 0                    & --    & --    \\
+        100    & 4,61 & 0                    & --    & --    \\
+        200    & 5,30 & $0{,}040 \pm 0{,}040$ & 0,050 & 0,050 \\
+        400    & 6,00 & $0{,}060 \pm 0{,}004$ & 0,151 & 0,010 \\
+        600    & 6,40 & $0{,}050 \pm 0{,}020$ & 0,188 & 0,075 \\
+        800    & 6,69 & $0{,}040 \pm 0{,}010$ & 0,201 & 0,050 \\
+        1000   & 6,91 & $0{,}040 \pm 0{,}010$ & 0,251 & 0,063 \\
+        2000   & 7,60 & $0{,}020 \pm 0{,}005$ & 0,251 & 0,063 \\
+        4000   & 8,29 & $0{,}018 \pm 0{,}002$ & 0,452 & 0,050 \\
+        6000   & 8,70 & $0{,}014 \pm 0{,}002$ & 0,528 & 0,075 \\
+        8000   & 8,99 & $0{,}010 \pm 0{,}001$ & 0,503 & 0,050 \\
+        10000  & 9,21 & $0{,}007 \pm 0{,}001$ & 0,440 & 0,063 \\
+        20000  & 9,90 & $0{,}004 \pm 0{,}001$ & 0,503 & 0,126 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mess- und Auswertungsdaten zur Bestimmung der Phasenverschiebung $\varphi$.}
+    \label{tab:Messdaten3}
+\end{table}
+
+\paragraph{Auswertung und Ergebnis}\mbox{}\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{diagramm_aufgabe_c_ungewichtet.png}
+    \caption{Phasenverschiebung aufgetragen über $\ln(\nu)$ mit ungewichteter Ausgleichskurve nach $\arctan(2\pi\nu\tau)$ (Aufgabe~c).}
+    \label{fig:aufgabe_c}
+\end{figure}
+Durch eine nicht-lineare Ausgleichsrechnung (\texttt{curve\_fit}) wird die Theoriefunktion $\varphi(x) = -\arctan(2\pi \mathrm{e}^x \tau)$ mit $x = \ln(\nu)$ an die auswertbaren Messwerte angepasst. Als Ergebnis für die Zeitkonstante $\tau$ ergibt sich aus der Phasenmessung:
+\begin{equation}
+    \tau = (0,0087 \pm 0,0019) \unit{\milli\second} 
+\end{equation}
 
