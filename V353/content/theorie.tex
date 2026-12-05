@@ -110,7 +110,7 @@ Auflösen nach $Q(t)$ ergibt
 
 Dabei wird $RC$ als Zeitkonstante des Relaxationsvorgangs bezeichnet und ist ein Maß dafür, wie schnell der Kondensator sich auf- bzw. entlädt. 
 Also wie schnell der Endzustand $Q(\infty)$ angestrebt wird.
-In dem Zeitraum $\delta t = RC$ ändert sich die Ladung um den Faktor $ \frac{1}{\exp} \approx 0.368 $. Nach $\delta t = 4.6 RC $ ist sogar nur noch $1\%$ des Ausgangswertes vorhanden.
+In dem Zeitraum $\Delta t = RC$ ändert sich die Ladung um den Faktor $ \frac{1}{\exp} \approx 0.368 $. Nach $\Delta t = 4.6 RC $ ist sogar nur noch $1\%$ des Ausgangswertes vorhanden.
 
 \subsection{Relaxationserscheinungen bei periodischer Auslenkung}
 Als Analogie zu einem mechanischen System, unter dem Einfluss einer sinusförmigenm Kraft, kann ein RC-Schaltkreis verwendet werden, an dem eine Sinusspannung anliegt.
@@ -124,7 +124,7 @@ Dort liegt die folgende Wechselspannung an:
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Sinusspannung.png}
-  \caption{RC-Schaltkreis.}
+  \caption{RC-Schaltkreis mit Wechselspannungsquelle.}
   \label{fig:RCSinus}
 \end{figure}
 
@@ -174,11 +174,11 @@ Durch anwenden von arctan ergibt sie als endgültige Formel
 An der Formel erkennt man, dass für niedrige Frequenzen $\omega$ die Phasenverschiebung $\varphi$ gegen $0$ und für hohe Frequenzen gegen $\pi/2$ geht.
 
 Um eine Formel für die Frequenzabhängigkeit der Amplitude $A$ zu erhalten setzen wir zunächst $\omega = 1/RC$ wodurch die Phasenverschiebung zu $ \varphi = \pi/4$ wird.
-Damit folgt für \label{eq:gl10}
+Als Zeitpunkt wird $\omega t + \varphi = \pi/2$ gewählt. Damit folgt für \label{eq:gl10}
 \begin{align*}
   U_0 \cos\!\left(\frac{\pi}{2} - \varphi\right) &= -A\,\omega RC.
 \end{align*}
-Umstellen nach A und das Ersetzen von $\cos(\varphi + \pi/2)$ ergibt
+Umstellen nach A und das umformen von $\cos(\varphi + \pi/2)$ in $-\sin\varphi$ ergibt
 \begin{equation}
     A(\omega) = -\frac{\sin\varphi}{\omega RC} \cdot U_0.
     \label{eqn:11}
