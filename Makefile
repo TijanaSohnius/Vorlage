@@ -1,7 +1,7 @@
 all:
-	$(MAKE) -C v103
+	$(MAKE) -C V535
 
 clean:
-	$(MAKE) -C v103 clean
+	$(MAKE) -C V535 clean
 
 .PHONY: all clean
