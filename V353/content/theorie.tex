@@ -1,3 +1,240 @@
+\section{Zielsetzung}
+Es soll die Zeitkonstante eines RC-Schaltkreises aus der
+Entladung des Kondensators bestimmt werden. Weiterhin soll die
+Frequenzabhängigkeit der Amplitude und der Phasenverschiebung der
+Kondensatorspannung bei sinusförmiger Anregung untersucht und zum Bestimmen der Zeitkonstante genutzt werden.
+Außerdem soll gezeigt werden, dass der RC-Schaltkreis für hohe Frequenzen als Integrator arbeitet.
+
 \section{Theorie}
 \label{sec:Theorie}
 
+\subsection{Definition von Relaxationserscheinungen}
+Als Relaxationserscheinungen bezeichnet man die nicht oszillatorische Rückkehr eines Systems in seinen Ausgangszustand, nachdem es zuvor aus diesem ausgelenkt wurde.
+Dabei ist die Änderung der betrachteten physikalischen Größe $A$ proportional zur Abweichung von dem Endzustand $A(\infty)$.
+\begin{equation}
+  \frac{\mathrm{d}A}{\mathrm{d}t} = c \left[ A(t) - A(\infty) \right]
+  \label{eq:relaxation}
+\end{equation}
+Um einen Ausdruck für $A(t)$ zu erhalten wird \ref{eq:relaxation} zunächst nach Variablentrennung umgeformt und dann von $0$ bis zum Zeitpunkt $t$ integriert.
+\begin{align*}
+  \int_{A(0)}^{A(t)} \frac{\mathrm{d}A'}{A' - A(\infty)} &= \int_0^t c \,\mathrm{d}t' \\
+  \ln\frac{A(t) - A(\infty)}{A(0) - A(\infty)} &= c\,t
+\end{align*}
+Umformen liefert für $A(t)$ die folgende Funktion:
+\begin{equation}
+    A(t) = A(\infty) + [A(0) - A(\infty)] \cdot \exp(ct)
+\end{equation}
+Ein Beispiel für Relaxationserscheinungen ist die Auf- und Entladung eines Kondensator, auf welche im Folgenden Abschnitt genauer eingegangen wird.
+
+\subsection{Auf- und Entladungsvorgang Kondensator}
+Um einen Kondensator über den Widerstand $R$ auf- und entladen zu können kann man den in der Grafik \ref{fig:RCSchaltkreis} abgebildeten Schaltkreis verwenden.
+Ist der Schalter in der ersten Stellung wird der Kondensator entladen und in der zweiten Stellung aufgeladen.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{RCSchaltkreis.png}
+  \caption{RC-Schaltkreis.}
+  \label{fig:RCSchaltkreis}
+\end{figure}
+
+\subsubsection{Kondensatorentladung}
+Befindet sich an den Platten des Kondensator mit der Kapazität C eine Ladung Q, dann liegt zwischen ihnen einen Spannung $U_c$ an.
+\begin{equation}
+    U_c = \frac{Q}{C}
+    \label{eqn:1}
+\end{equation}
+Es kommt zu einem Ausgleich der Ladungen durch einen Strom I, welcher mit denm nachfolgenden ohmschen Gesetz berchnet werden kann.
+\begin{equation}
+    I = \frac{U_c}{R}
+    \label{eqn:2}
+\end{equation}
+Dadurch ändert sich im Zeitintervall $dt$ die Ladung auf den Kondensatorplatten um
+\begin{equation}
+    \mathrm{d}Q = - I\mathrm{d}t.
+    \label{eqn:3}
+\end{equation}
+Nun kann die Differentialgleichung für den zeitlichen Verlauf der Ladung aufgestellt werden.
+Zunächst wird \ref{eqn:1} in \ref{eqn:2} eingesetzt, wodurch wir 
+\begin{equation*}
+    I = \frac{Q}{R \cdot C}
+\end{equation*}
+erhalten. Nun wird dies in \ref{eqn:3} eingesetzt und es ergibt sich
+\begin{equation*}
+  \mathrm{d}Q = -I\,\mathrm{d}t = -\frac{Q}{RC}\,\mathrm{d}t.
+\end{equation*}
+Nur noch durch $\mathrm{d}t$ teilen und man erhält die nachfolgende fertige Differentialgleichung.
+\begin{equation}
+  \frac{\mathrm{d}Q}{\mathrm{d}t} = -\frac{1}{RC}\,Q(t)
+  \label{eq:DGLEntladung}
+\end{equation}
+Nach unendlich langer Zeit ist der Kondensator vollständig entladen und es gilt $Q(\infty)=0$.
+Demnach liefert die Integration von \ref{eqn:DGLEntladung}
+\begin{equation}
+    Q(t)= Q(0) \cdot exp(-\frac{t}{RC}).
+\end{equation}
+Wobei hierfür zunächst die Variablen getrennt wurden und dann die rechte Seite von $0$ bis $t$ und die linke von $0$ bis $Q(t)$ integriert wurde.
+
+\subsubsection{Kondensatoraufladung}
+
+Beim Aufladen ist der Kondensator über den Widerstand $R$ an eine
+Spannungsquelle mit der Spannung $U_0$ angeschlossen. Nach der Maschenregel gilt zu jedem Zeitpunkt
+\begin{equation}
+  U_0 = U_{\mathrm{R}} + U_{\mathrm{C}} = IR + \frac{Q}{C}.
+  \label{eqn:Maschenregel}
+\end{equation}
+Anders als bei der Entladung fließt der Strom hier auf den Kondensator
+zu und erhöht dessen Ladung, sodass
+\begin{align*}
+  \mathrm{d}Q &= I\,\mathrm{d}t, &
+  I &= \frac{\mathrm{d}Q}{\mathrm{d}t}.
+\end{align*}
+gilt. Setzt man dies in die Maschenregel \ref{eqn:Maschenregel} ein und stellt nach
+$\mathrm{d}Q/\mathrm{d}t$ um, erhält man die Differentialgleichung
+\begin{equation}
+  \frac{\mathrm{d}Q}{\mathrm{d}t}
+  = \frac{1}{RC}\bigl(CU_0 - Q(t)\bigr)
+  = -\frac{1}{RC}\bigl[Q(t) - CU_0\bigr].
+\end{equation}
+Zur Lösung werden die Variablen getrennt und anschließend von $t'=0$ bis $t'=t$ integriert. Dabei läuft die Ladung
+von der Anfangsbedingung $Q(0)=0$ bis $Q(t)$.
+Die Integration liefert
+\begin{align*}
+  \ln\left|Q(t) - CU_0\right| - \ln\left|{-CU_0}\right| &= -\frac{t}{RC} \\
+  \ln\frac{Q(t) - CU_0}{-CU_0} &= -\frac{t}{RC}.
+\end{align*}
+Auflösen nach $Q(t)$ ergibt
+\begin{equation}
+  Q(t) = CU_0\left[1 - \exp\!\left(-\frac{t}{RC}\right)\right].
+  \label{eq:aufladung}
+\end{equation}
+
+Dabei wird $RC$ als Zeitkonstante des Relaxationsvorgangs bezeichnet und ist ein Maß dafür, wie schnell der Kondensator sich auf- bzw. entlädt. 
+Also wie schnell der Endzustand $Q(\infty)$ angestrebt wird.
+In dem Zeitraum $\Delta t = RC$ ändert sich die Ladung um den Faktor $ \frac{1}{\exp} \approx 0.368 $. Nach $\Delta t = 4.6 RC $ ist sogar nur noch $1\%$ des Ausgangswertes vorhanden.
+
+\subsection{Relaxationserscheinungen bei periodischer Auslenkung}
+Als Analogie zu einem mechanischen System, unter dem Einfluss einer sinusförmigenm Kraft, kann ein RC-Schaltkreis verwendet werden, an dem eine Sinusspannung anliegt.
+Der hierfür verwendete Schaltkreis ist in der Abbildung \ref{fig:RCSinus} dargestellt.
+Dort liegt die folgende Wechselspannung an:
+\begin{equation}
+  U(t) = U_0 \cos(\omega t)
+  \label{eq:wechselspannung}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Sinusspannung.png}
+  \caption{RC-Schaltkreis mit Wechselspannungsquelle.}
+  \label{fig:RCSinus}
+\end{figure}
+
+Ist die Kreisfrequenz $\omega$ hinreichend niedrig, so dass $\omega \ll 1/RC$ gilt, so ist die Spannung $ U_c(t) $ am Kondensator ungefähr gleich $U(t)$.
+Die Phasenverschiebung $\varphi $zwischen der Generatorspannung und der Spannung am kondensator nimmt jedoch mit steigender Frequenz immer mehr zu.
+Gleichzeitig nimmt auch die Amplitude $A$ der Kondensatorspannung immer mehr ab. Es herrscht also eine Frequenzabhängigkeit bei der Phasenverschiebung $\varphi$ und der Amplitude $A$.
+
+Als Ansatz für $U_c(t)$ eignet sich 
+\begin{equation}
+  U_{\mathrm{C}}(t) = A(\omega)\,\cos\bigl(\omega t + \varphi(\omega)\bigr).
+  \label{eq:ansatz}
+\end{equation}
+Nach dem zweiten Kirchhoffschen Gesetz gilt 
+\begin{align}
+  U(t) &= U_{\mathrm{R}}(t) + U_{\mathrm{C}}(t) \\
+  U_0 \cos(\omega t) &= I(t)\,R + A(\omega)\cos\bigl(\omega t + \varphi(\omega)\bigr)
+  \label{eqn:Kirch}
+\end{align}
+Nun kann $I(t)$ mit Hilfe von \ref{eqn:1} und \ref{eqn:3} aus der Kondensatorentladung wie folgt dargestellt werden:
+\begin{equation}
+  I(t) = \frac{\mathrm{d}Q}{\mathrm{d}t} = C\,\frac{\mathrm{d}U_{\mathrm{C}}}{\mathrm{d}t}
+  \label{eq:strom}
+\end{equation}
+Damit folgt für \ref{eqn:Kirch} 
+\begin{equation}
+  U_0 \cos(\omega t) = -A(\omega)\,\omega RC \sin\bigl(\omega t + \varphi\bigr)
+  + A(\omega)\cos\bigl(\omega t + \varphi\bigr).
+  \label{eq:gl10}
+\end{equation}
+Da \ref{eqn:gl10} für jeden Zeitpunk t gelten muss kann nun durch geschicktes einsetzen eine Formel für die Frequenzabhängigkeit der Phasenverschiebung $ \varphi $ bestimmt werden.
+Zunächst wird $ \omega t = \pi/2 $ gewählt. Dadurch ergibt sich für \ref{eqn:gl10}
+\begin{equation*}
+  0 = -\omega RC\,\sin\!\left(\varphi + \frac{\pi}{2}\right)
+      + \cos\!\left(\varphi + \frac{\pi}{2}\right).
+\end{equation*}
+Da $\sin(\varphi + \pi/2)$ sich in $\cos\varphi$ umwandeln lässt und umgekehrt auch $\cos(\varphi + \pi/2)$ in $-\sin\varphi$ ergibt sich 
+
+\begin{align*}
+  \sin\varphi &= -\omega RC\,\cos\varphi \\
+  \frac{\sin\varphi}{\cos\varphi} = \tan\varphi &= -\omega RC
+\end{align*}
+Durch anwenden von arctan ergibt sie als endgültige Formel 
+\begin{equation}
+  \varphi(\omega) = \arctan(-\omega RC).
+  \label{eq:phase}
+\end{equation}
+An der Formel erkennt man, dass für niedrige Frequenzen $\omega$ die Phasenverschiebung $\varphi$ gegen $0$ und für hohe Frequenzen gegen $\pi/2$ geht.
+
+Um eine Formel für die Frequenzabhängigkeit der Amplitude $A$ zu erhalten setzen wir zunächst $\omega = 1/RC$ wodurch die Phasenverschiebung zu $ \varphi = \pi/4$ wird.
+Als Zeitpunkt wird $\omega t + \varphi = \pi/2$ gewählt. Damit folgt für \label{eq:gl10}
+\begin{align*}
+  U_0 \cos\!\left(\frac{\pi}{2} - \varphi\right) &= -A\,\omega RC.
+\end{align*}
+Umstellen nach A und das umformen von $\cos(\varphi + \pi/2)$ in $-\sin\varphi$ ergibt
+\begin{equation}
+    A(\omega) = -\frac{\sin\varphi}{\omega RC} \cdot U_0.
+    \label{eqn:11}
+\end{equation}
+
+Aus $\tan\varphi = -\omega RC$ und $\sin^2\varphi + \cos^2\varphi = 1$ folgt:\\
+Division der zweiten Beziehung durch $\cos^2\varphi$ ergibt
+\begin{align*}
+  \tan^2\varphi + 1 &= \frac{1}{\cos^2\varphi} \\
+  \cos^2\varphi &= \frac{1}{1 + \tan^2\varphi} = \frac{1}{1 + \omega^2R^2C^2}.
+\end{align*}
+Damit ist
+\begin{align*}
+  \sin^2\varphi &= \tan^2\varphi\,\cos^2\varphi
+  = \frac{\omega^2R^2C^2}{1 + \omega^2R^2C^2}.
+\end{align*}
+Da $\varphi \in (-\pi/2,\,0]$ liegt, ist $\sin\varphi \le 0$, und man erhält
+\begin{equation}
+  \sin\varphi = -\frac{\omega RC}{\sqrt{1 + \omega^2R^2C^2}}.
+  \label{eqn:sin}
+\end{equation}
+
+Einsetzen von \ref{eqn:sin} in \ref{eqn:11} ergibt
+\begin{equation}
+  A(\omega) = \frac{U_0}{\sqrt{1 + \omega^2 R^2 C^2}}.
+  \label{eqn:amplitude}
+\end{equation}
+Dies ist die fertige Formel für die Frequenzabhängigkeit der Amplitude $A$.
+Aus \ref{eqn:amplitude} erkennt man, dass die Amplitude für sehr niedrige Frequenzen $\omega$ gegen $U_0$, also die Amplitude der Generatorspannung, geht und
+für sehr hohe Frequenzen gegen$0$ geht und verschwindet.
+Deswegen eignen sich RC-Schaltkreise als Tiefpässe in elektrischen Schaltungen. Wechselspannungen mit im Vergleich zu $1/RC$ kleinen Frequenzen können ungehindert passieren und hohe Frequenzen werden 
+abgeschwächt.
+
+
+\subsection{RC-Schaltkreis als Integrator}
+Ein RC-Glied kann unter bestimmten Voraussetzungen eine zeitlich
+veränderliche Spannung $U(t)$ integrieren. Ausgangspunkt ist die
+Maschenregel
+\begin{equation*}
+  U(t) = U_{\mathrm{R}}(t) + U_{\mathrm{C}}(t) = I(t)\,R + U_{\mathrm{C}}(t).
+\end{equation*}
+Mit \ref{eq:strom} folgt
+\begin{equation*}
+  U(t) = RC\,\frac{\mathrm{d}U_{\mathrm{C}}}{\mathrm{d}t} + U_{\mathrm{C}}(t).
+\end{equation*}
+Für Frequenzen $\omega \gg 1/RC$ ist die Kondensatorspannung klein
+gegenüber der Generatorspannung. Es ist also
+$U_{\mathrm{C}} \ll U_{\mathrm{R}}$ und $U_{\mathrm{C}} \ll U$, wodurch der
+letzte Summand vernachlässigt werden kann:
+\begin{equation*}
+  U(t) \approx RC\,\frac{\mathrm{d}U_{\mathrm{C}}}{\mathrm{d}t}.
+\end{equation*}
+Integration von $0$ bis $t$ liefert
+\begin{equation}
+  U_{\mathrm{C}}(t) \approx \frac{1}{RC}\int_0^t U(t')\,\mathrm{d}t'.
+  \label{eq:integrator}
+\end{equation}
+Die Kondensatorspannung ist somit proportional zum Zeitintegral der
+Eingangsspannung.
