@@ -1,2 +1,29 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+Im Rahmen des Versuchs V353 wurde das Relaxationsverhalten eines RC-Tiefpasses über drei unabhängige Messmethoden untersucht und die jeweilige Zeitkonstante $\tau = RC$ bestimmt. Zudem wurde die Funktionsweise des Schaltkreises als Integrator bei hohen Frequenzen überprüft.
+
+\subsection{Vergleich der ermittelten Zeitkonstanten}
+Die aus den drei Teilversuchen gewonnenen Werte für die Zeitkonstante $\tau$ weichen deutlich voneinander ab und überlappen nicht innerhalb ihrer einfachen Standardunsicherheiten:
+\begin{itemize}
+    \item \textbf{Kondensatorentladung:} $(0,04272 \pm 0,00085) \unit{\milli\second} $
+    \item \textbf{Frequenzabhängigkeit der Amplitude:} $(0,1313 \pm 0,0039) \unit{\milli\second} $
+    \item \textbf{Frequenzabhängigkeit der Phasenverschiebung:} $(0,0197 \pm 0,0018) \unit{\milli\second} $
+\end{itemize}
+
+\subsection{Physikalische und messtechnische Fehleranalyse}
+\paragraph{Systematische Abweichung zwischen Entladekurve und Amplitudengang}\mbox{}\\
+Ein wesentlicher Grund für die Diskrepanz zwischen $\tau_{\text{Entladung}}$ und $\tau_{\text{Amplitude}}$ ist der Innenwiderstand des Funktionsgenerators ($R_i = 600\,\Omega$). Dieser beeinflusst die Messungen je nach Schaltungsaufbau unterschiedlich.\\
+Bei der Entladung des Kondensators wird der Innenwiderstand des Generators zusätzlich zum Lastwiderstand $R$ wirksam. Dadurch ergibt sich theoretisch eine größere Zeitkonstante. Dass der gemessene Wert trotzdem kleiner ausfällt, kann daran liegen, dass der Kondensator bei der verwendeten Rechteckfrequenz von $f = 540 \unit{\hertz}$  möglicherweise nicht vollständig geladen wurde. Auch kleine Abweichungen beim Ablesen der Spannung am Oszilloskop können zu Messfehlern führen. Besonders bei sehr kleinen Spannungswerten nehmen diese Abweichungen zu.\\
+Mit steigender Frequenz wird die Spannung am Ausgang kleiner, da ein Teil der Spannung am Innenwiderstand des Generators verloren geht. Da dieser Effekt in der theoretischen Berechnung nicht berücksichtigt wurde, weicht die Messung von der Theorie ab. \\
+
+\paragraph{Abweichungen bei der Phasenmessung}\mbox{}\\
+Der aus der Phasenverschiebung bestimmte Wert ($\tau_{\text{Phase}} = 19,7\,\mu\text{s}$) fällt im Vergleich zu den anderen beiden Methoden deutlich zu klein aus. Hierfür sind mehrere experimentelle Faktoren verantwortlich.\\
+Da ist zum einen die Ableseungenauigkeit. Bei niedrigen Frequenzen ist der zeitliche Abstand zwischen den Nulldurchgängen sehr klein. Deshalb konnte bei $40 \unit{\hertz}$ und $100 \unit{\hertz}$ kein Versatz gemessen werden. Bei $200 \unit{\hertz}$ war die Messunsicherheit besonders groß.\\
+Ab $6000  \unit{\hertz}$ wird die Kondensatorspannung sehr klein. Gleichzeitig trat ein Flackern auf dem Oszilloskop auf, wodurch die Nulldurchgänge nicht mehr genau abgelesen werden konnten. Deshalb wurden die letzten drei Messwerte, $ 8000 \unit{\hertz}, 10000 \unit{\hertz}$ und $20000 \unit{\hertz}$, nicht berücksichtigt. Dadurch standen weniger genaue Messwerte für die Berechnung der Zeitkonstante zur Verfügung.\\
+
+\paragraph{Bewertung des RC-Gliedes als Integrator}\mbox{}\\
+Bei $10000 \unit{\hertz}$ konnte das RC-Glied als Integrator bestätigt werden. Auf dem Oszilloskop wurden die erwarteten Signalformen beobachtet. Aus einem Rechtecksignal entstand ein Dreiecksignal, aus einem Sinussignal ein phasenverschobenes Kosinussignal und aus einem Dreiecksignal eine gekrümmte, sinusähnliche Kurve. Dabei wurde auch eine deutliche Verringerung der Ausgangsspannung festgestellt.\\
+
+\subsection{Verbesserungsvorschläge}
+Durch direkte Messung des Widerstandes $R$ und der Kapazität $C$ mit einem Multimeter sowie Einbeziehung des Generatorinnenwiderstands $R_i = 600\,\Omega$ ließe sich ein theoretischer Referenzwert für $\tau$ berechnen und der systematische Einfluss von $R_i$ korrigieren.\\
+Durch den Einsatz eines digitalen Speicheroszilloskops könnten Ableseunsicherheiten bei kleinen Zeitintervallen deutlich verringert werden.\\

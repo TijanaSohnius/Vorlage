@@ -182,7 +182,47 @@ In der Tabelle \ref{tab:Messdaten3} sind die eingestellten Frequenzen $\nu$, die
     \caption{Phasenverschiebung aufgetragen über $\ln(\nu)$ mit ungewichteter Ausgleichskurve nach $\arctan(2\pi\nu\tau)$.}
     \label{fig:aufgabe_c2}
 \end{figure}
-Die letzten Messwerte wurden aufgrund ihrer deutlichen Abweichung vom theoretisch erwarteten Verlauf sowie der erschwerten Ablesbarkeit infolge des auftretenden Flackerns nicht in die weitere Auswertung einbezogen. Durch eine nicht-lineare Ausgleichsrechnung (\texttt{curve\_fit}) wird die Theoriefunktion $\varphi(x) = -\arctan(2\pi \mathrm{e}^x \tau)$ mit $x = \ln(\nu)$ an die auswertbaren Messwerte angepasst. Als Ergebnis für die Zeitkonstante $\tau$ ergibt sich aus der Phasenmessung:
+Die letzten Messwerte wurden aufgrund ihrer deutlichen Abweichung vom theoretisch erwarteten Verlauf sowie der erschwerten Ablesbarkeit infolge des auftretenden Flackerns nicht in die weitere Auswertung einbezogen. Durch eine nicht-lineare Ausgleichsrechnung (\texttt{curve\_fit}) wird die Theoriefunktion $\varphi(x) = -\arctan(2\pi \mathrm{e}^x \tau)$ mit $x = \ln(\nu)$ an die auswertbaren Messwerte angepasst. Als Ergebnis für die Zeitkonstante $\tau$ ergibt sich aus der Phasenmessung:\\
 \begin{equation}
     \tau = (0,0197 \pm 0,0018) \unit{\milli\second} 
 \end{equation}
+
+\subsection{RC-Schaltkreis als Integrator}
+Ein RC-Tiefpass, bei dem die Ausgangsspannung $U_C$ am Kondensator abgegriffen wird, wirkt bei sehr hohen Frequenzen als Integrator. Im Folgenden wurde die Frequenz des Funktionsgenerators für alle drei untersuchten Signalformen fest auf $f = \SI{10}{\kilo\hertz}$ eingestellt. Da in diesem Frequenzbereich nahezu die gesamte externe Erregerspannung $U_e$ am ohmschen Widerstand $R$ abfällt ($U_R \approx U_e$), ergibt sich für den Ladestrom $I(t) \approx \frac{U_e(t)}{R}$ und somit für die am Kondensator abgegriffene Spannung der Zusammenhang\\
+\begin{equation}
+    U_C(t) = \frac{1}{C} \int I(t)\,\mathrm{d}t \approx \frac{1}{RC} \int U_e(t)\,\mathrm{d}t
+\end{equation}
+wodurch die gemessene Spannung das zeitliche Integral $F(t)$ der angelegten Spannung widerspiegelt.\\
+
+\paragraph{Rechteckspannung}\mbox{}\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Rechteckspannung.jpg}
+  \caption{Rechteckspannung.}
+  \label{fig:Rechteckspannung}
+\end{figure}
+Bei angelegter Rechteckspannung wechselt die Erregerspannung sprunghaft zwischen einem konstanten positiven und negativen Spannungswert. Durch die Integration entsteht bei der Kondensatorspannung ein dreieckförmiger Verlauf mit gleichmäßig ansteigenden und abfallenden Flanken \ref{fig:Rechteckspannung}.Dies lässt sich dadurch erklären, dass bei einer konstanten Eingangsspannung der Kondensator gleichmäßig geladen beziehungsweise entladen wird. Dadurch verändert sich die Kondensatorspannung linear mit der Zeit.\\
+
+\paragraph{Sinusspannung}\mbox{}\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Sinusspannung.jpg}
+  \caption{Sinusspannung.}
+  \label{fig:Sinusspannung}
+\end{figure}
+Wird eine Sinusspannung an das RC-Glied angelegt, behalten beide Spannungen ihre sinusförmige Form. Dabei folgt die Kondensatorspannung der Erregerspannung mit einer Verzögerung von einer Viertelperiode $\Delta \varphi = -\SI{90}{\degree}$). Dies kann durch die Integration der Sinusfunktion erklärt werden, bei der ein Kosinusverlauf entsteht. Das Spannungsmaximum am Kondensator wird erst zeitversetzt erreicht, da zunächst eine Ladung des Kondensators erfolgt.\\
+
+\paragraph{Dreiecksspannungspannung}\mbox{}\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Dreiecksspannung.jpg}
+  \caption{Dreiecksspannung.}
+  \label{fig:Dreiecksspannung}
+\end{figure}
+Bei der dritten Messung mit einer Dreiecksspannung besteht das Eingangssignal aus gleichmäßig ansteigenden und abfallenden Spannungsrampen mit spitzen Umkehrpunkten. Am Kondensator wird hingegen ein abgerundeter Kurvenverlauf mit Kuppen und Tälern beobachtet, der einer Sinuskurve ähnelt. Zudem ist eine Phasenverschiebung von $\SI{90}{\degree}$ zu erkennen. Dieses Verhalten entsteht durch die Integration der Dreiecksspannung. Dabei werden die geraden Spannungsrampen in gekrümmte Kurven umgewandelt, sodass ein Verlauf aus abwechselnd nach oben und unten geöffneten Parabelbögen entsteht.\\
+Anhand der bei $\SI{10}{\kilo\hertz}$ aufgenommenen Oszillogramme lässt sich das Integrationsverhalten für alle drei Signalformen eindeutig belegen.\\
+
+
+
+
+
