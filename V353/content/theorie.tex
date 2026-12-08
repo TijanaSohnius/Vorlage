@@ -65,14 +65,14 @@ erhalten. Nun wird dies in \ref{eqn:3} eingesetzt und es ergibt sich
 Nur noch durch $\mathrm{d}t$ teilen und man erhält die nachfolgende fertige Differentialgleichung.
 \begin{equation}
   \frac{\mathrm{d}Q}{\mathrm{d}t} = -\frac{1}{RC}\,Q(t)
-  \label{eq:DGLEntladung}
+  \label{eqn:DGLEntladung}
 \end{equation}
 Nach unendlich langer Zeit ist der Kondensator vollständig entladen und es gilt $Q(\infty)=0$.
 Demnach liefert die Integration von \ref{eqn:DGLEntladung}
 \begin{equation}
     Q(t)= Q(0) \cdot exp(-\frac{t}{RC}).
 \end{equation}
-Wobei hierfür zunächst die Variablen getrennt wurden und dann die rechte Seite von $0$ bis $t$ und die linke von $0$ bis $Q(t)$ integriert wurde.
+Wobei hierfür zunächst die Variablen getrennt wurden und dann die rechte Seite von $0$ bis $t$ und die linke von $Q(0)$ bis $Q(t)$ integriert wurde.
 
 \subsubsection{Kondensatoraufladung}
 
@@ -135,7 +135,7 @@ Gleichzeitig nimmt auch die Amplitude $A$ der Kondensatorspannung immer mehr ab.
 Als Ansatz für $U_c(t)$ eignet sich 
 \begin{equation}
   U_{\mathrm{C}}(t) = A(\omega)\,\cos\bigl(\omega t + \varphi(\omega)\bigr).
-  \label{eq:ansatz}
+  \label{eqn:ansatz}
 \end{equation}
 Nach dem zweiten Kirchhoffschen Gesetz gilt 
 \begin{align}
@@ -146,13 +146,13 @@ Nach dem zweiten Kirchhoffschen Gesetz gilt
 Nun kann $I(t)$ mit Hilfe von \ref{eqn:1} und \ref{eqn:3} aus der Kondensatorentladung wie folgt dargestellt werden:
 \begin{equation}
   I(t) = \frac{\mathrm{d}Q}{\mathrm{d}t} = C\,\frac{\mathrm{d}U_{\mathrm{C}}}{\mathrm{d}t}
-  \label{eq:strom}
+  \label{eqn:strom}
 \end{equation}
 Damit folgt für \ref{eqn:Kirch} 
 \begin{equation}
   U_0 \cos(\omega t) = -A(\omega)\,\omega RC \sin\bigl(\omega t + \varphi\bigr)
   + A(\omega)\cos\bigl(\omega t + \varphi\bigr).
-  \label{eq:gl10}
+  \label{eqn:gl10}
 \end{equation}
 Da \ref{eqn:gl10} für jeden Zeitpunk t gelten muss kann nun durch geschicktes einsetzen eine Formel für die Frequenzabhängigkeit der Phasenverschiebung $ \varphi $ bestimmt werden.
 Zunächst wird $ \omega t = \pi/2 $ gewählt. Dadurch ergibt sich für \ref{eqn:gl10}
@@ -169,16 +169,17 @@ Da $\sin(\varphi + \pi/2)$ sich in $\cos\varphi$ umwandeln lässt und umgekehrt 
 Durch anwenden von arctan ergibt sie als endgültige Formel 
 \begin{equation}
   \varphi(\omega) = \arctan(-\omega RC).
-  \label{eq:phase}
+  \label{eqn:phase}
 \end{equation}
-An der Formel erkennt man, dass für niedrige Frequenzen $\omega$ die Phasenverschiebung $\varphi$ gegen $0$ und für hohe Frequenzen gegen $\pi/2$ geht.
+An der Formel erkennt man, dass für niedrige Frequenzen $\omega$ die Phasenverschiebung $\varphi$ gegen $0$ und für hohe Frequenzen gegen $-\pi/2$ geht. Dabei steht das Minus
+dafür, dass die Kondensatorspannung der Generatorspannung hinterher hängt.
 
-Um eine Formel für die Frequenzabhängigkeit der Amplitude $A$ zu erhalten setzen wir zunächst $\omega = 1/RC$ wodurch die Phasenverschiebung zu $ \varphi = \pi/4$ wird.
-Als Zeitpunkt wird $\omega t + \varphi = \pi/2$ gewählt. Damit folgt für \label{eq:gl10}
+Um eine Formel für die Frequenzabhängigkeit der Amplitude $A$ zu erhalten wird
+$\omega t + \varphi = \pi/2$ als Zeitpunkt gewählt. Damit folgt für \label{eqn:gl10}
 \begin{align*}
   U_0 \cos\!\left(\frac{\pi}{2} - \varphi\right) &= -A\,\omega RC.
 \end{align*}
-Umstellen nach A und das umformen von $\cos(\varphi + \pi/2)$ in $-\sin\varphi$ ergibt
+Umstellen nach A und das umformen von $\cos(\varphi - \pi/2)$ in $\sin\varphi$ ergibt
 \begin{equation}
     A(\omega) = -\frac{\sin\varphi}{\omega RC} \cdot U_0.
     \label{eqn:11}
@@ -220,7 +221,7 @@ Maschenregel
 \begin{equation*}
   U(t) = U_{\mathrm{R}}(t) + U_{\mathrm{C}}(t) = I(t)\,R + U_{\mathrm{C}}(t).
 \end{equation*}
-Mit \ref{eq:strom} folgt
+Mit \ref{eqn:strom} folgt
 \begin{equation*}
   U(t) = RC\,\frac{\mathrm{d}U_{\mathrm{C}}}{\mathrm{d}t} + U_{\mathrm{C}}(t).
 \end{equation*}
@@ -234,7 +235,7 @@ letzte Summand vernachlässigt werden kann:
 Integration von $0$ bis $t$ liefert
 \begin{equation}
   U_{\mathrm{C}}(t) \approx \frac{1}{RC}\int_0^t U(t')\,\mathrm{d}t'.
-  \label{eq:integrator}
+  \label{eqn:integrator}
 \end{equation}
 Die Kondensatorspannung ist somit proportional zum Zeitintegral der
 Eingangsspannung.
