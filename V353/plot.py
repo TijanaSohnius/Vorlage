@@ -102,8 +102,6 @@ plt.tight_layout()
 
 plt.savefig("diagramm_aufgabe_b_direkt.png")
 plt.show()
-
-# 3 Diagramm
 ln_f = np.array([5.30, 6.00, 6.40, 6.69, 6.91, 7.60, 8.29, 8.70, 8.99, 9.21, 9.90])
 phi_rad = np.array([0.050, 0.151, 0.188, 0.201, 0.251, 0.251, 0.452, 0.528, 0.503, 0.440, 0.503])
 dphi_rad = np.array([0.050, 0.101, 0.075, 0.050, 0.063, 0.063, 0.050, 0.075, 0.050, 0.063, 0.126])
@@ -172,7 +170,7 @@ plt.tight_layout()
 plt.savefig("diagramm_aufgabe_c_gelb.png")
 plt.show()
 
-# Diagramm 4
+# Diagramm 3
 ln_f = np.array(
     [5.30, 6.00, 6.40, 6.69, 6.91, 7.60, 8.29, 8.70, 8.99, 9.21, 9.90]
 )
