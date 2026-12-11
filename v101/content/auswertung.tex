@@ -1,31 +1,367 @@
 \section{Auswertung}
 \label{sec:Auswertung}
 
-\begin{figure}
+
+\subsection{Bestimmung der Winkelrichtgröße $D$}
+Aus der Theorie folgt, dass die Winkelrichtgröße $D$ unserer Drillachse mit der nachfolgenden Formel bestimmt werden kann.
+\begin{equation}
+  D = \frac{F \cdot r}{\varphi}
+  \label{eqn:D}
+\end{equation}
+Dabei ist $F$ die Kraft, welche wir mit der Federwaage messen. $r$ ist der Abstand von der Kraftmessung zu der Drillachse und wurde 
+mit einem Maßband gemessen. Es gilt $r= \qty{9.1(0.1)}{\centi\meter}$.
+In der Tabelle \ref{tab:DTab} sind die Messwerte der Kraft $F$ in Abhängigkeit von der Auslenkung um den Winkel $\varphi$ angegeben.
+Außerdem wird mit Hilfe der Formel \ref{eqn:D} jeweils die Winkelrichtgröße $D$ berechnet.
+\begin{table}
   \centering
-  \includegraphics{plot.pdf}
-  \caption{Plot.}
-  \label{fig:plot}
-\end{figure}
+  \caption{Kraft $F$ in Abhängigkeit vom Auslenkungswinkel}
+  \label{tab:DTab}
+  \begin{tabular}{S[table-format=3.0] S[table-format=1.4] c S[table-format=1.5]}
+    \toprule
+    {$\varphi \mathbin{/} \si{\degree}$} & {$\varphi \mathbin{/} \si{\radian}$} & {$F \mathbin{/} \si{\newton}$} & {$D \mathbin{/} \unit{\newton\meter\per\radian}$} \\
+    \midrule
+     10 & 0.1745 & $0.050 \pm 0.005$ & 0.02607  \\ 
+     20 & 0.3491 & $0.100 \pm 0.005$ & 0.02607 \\ 
+     30 & 0.5236 & $0.150 \pm 0.005$ & 0.02607 \\ 
+     40 & 0.6981 & $0.200 \pm 0.005$ & 0.02607 \\ 
+     50 & 0.8727 & $0.250 \pm 0.005$ & 0.02607 \\ 
+     60 & 1.0472 & $0.300 \pm 0.005$ & 0.02607 \\ 
+     70 & 1.2217 & $0.380 \pm 0.005$ & 0.02830\\ 
+     80 & 1.3963 & $0.420 \pm 0.005$ & 0.02737\\
+     90 & 1.5708 & $0.480 \pm 0.005$ & 0.02781\\
+    100 & 1.7453 & $0.540 \pm 0.005$ & 0.02816 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Der Mittelwert beträgt
+\begin{equation}
+    \bar{D} = \frac{1}{n}\sum_{i=1}^{n} D_i
+    = \qty{0,02681}{\newton\meter}.
+\end{equation}
+Der Standardfehler des Mittelwerts ergibt sich zu
+\begin{equation}
+    \Delta\bar{D} = \sqrt{\frac{\sum_{i=1}^{n}\left(D_i - \bar{D}\right)^2}{n\,(n-1)}}
+    = \qty{0,00031}{\newton\meter}.
+\end{equation}
+
+%% F muss bei Gauß ergänzt werden
+
+Zusätzlich muss beachtet werden, dass der Abstand $r = \qty{0,091 \pm 0,001}{\meter}$ und die Ungenauigkeit der Federwaage auch zur Unsicherheit beitragen.
+Daher wird die Gaußsche Fehlerfortpflanzung verwendet:
+\begin{equation}
+    \Delta D_r = \bar{D}\cdot\frac{\Delta r}{r}
+    = \qty{0,00029}{\newton\meter}.
+\end{equation}
+
+Dadurch ergibt sich für den Gesamtfehler
+\begin{equation}
+    \Delta D = \sqrt{\left(\Delta\bar{D}\right)^2 + \left(\Delta D_r\right)^2}
+    = \qty{0,0004}{\newton\meter}.
+\end{equation}
+
+Das Endergebnis lautet
+\begin{equation}
+    D = \qty{0,0268 \pm 0,0004}{\newton\meter}.
+\end{equation}
+
+\subsection{Bestimmung des Eigenträgheitsmoments $I_D$ der Drillachse}
+Aus der Theorie gilt der Zusammenhang
+\begin{equation}
+  T = 2\pi \cdot \sqrt{\frac{I}{D}}.
+  \label{eqn:T}
+\end{equation}
+Für das Trägheitsmoment gilt für den AufbaU die folgende Formel
+\begin{equation}
+  I = I_{\mathrm{D}} + I_{\mathrm{Zylinder,1}} + I_{\mathrm{Zylinder,2}} + I_{\mathrm{Stab}}.
+\end{equation}
+Für die verschiedenen Trägheitsmomente verwendet man nun die Formeln aus der Theorie.
+Der Stab wird hierbei auch als Zylinder angenommen und erhält den Index $3$. Für den Stab gilt $m_3 = \qty{96.3(0.1)}{\gram}$, $l = \qty{60(0.1)}{\centi\meter}$ und $ r_3 = d_3/2 = \qty{0.25(0.0025)}{\centi\meter}$.
+Für den ersten Zylinder gilt $ m_1 = \qty{221.4(0.1)}{\gram}$, $r_1 = d_1/2 = \qty{1.755(0.0025)}{\centi\meter} $ und $h_1 = \qty{3.02(0.005)}{\centi\meter}$.
+Für den zweiten Zylinder gilt $ m_2 = \qty{222.9(0.1)}{\gram}$, $r_2 = d_2/2 = \qty{1.75(0.0025)}{\centi\meter} $ und $h_1 = \qty{3.00(0.005)}{\centi\meter}$.
+Bei den beiden Zylinder muss zusätzlich der Satz von Steiner beachtet werden, da die Rotationsachse um $a$ zu ihrem Schwerpunkt verschoben ist.
+\begin{equation}
+  I = I_{\mathrm{D}} + (m_1\left(\frac{R_1^2}{4} + \frac{h_1^2}{12}\right) + m_1 a^2) + (m_2\left(\frac{R_2^2}{4} + \frac{h_2^2}{12}\right) + m_2 a^2) + m_3\left(\frac{R_3^2}{4} + \frac{h_3^2}{12}\right).
+  \label{eqn:I}
+\end{equation}
+Wir definieren
+\begin{equation}
+  I_0 = m_1\left(\frac{R_1^2}{4} + \frac{h_1^2}{12}\right) + m_2\left(\frac{R_2^2}{4} + \frac{h_2^2}{12}\right) +  m_3\left(\frac{R_3^2}{4} + \frac{h_3^2}{12}\right)
+  \label{eqn:I0}
+\end{equation} 
+und setzen \ref{eqn:I} in \ref{eqn:T} quadriert ein.
+\begin{equation}
+    T^2 = \frac{4\pi^2}{D}\Big(I_\text{D} + I_0 + a^2\,(m_1 + m_2)\Big).
+    \label{eqn:T2}
+\end{equation}
+Das ist eine Gerade der Form $T^2 = A + Ba^2 $ mit den Parametern
+\begin{align}
+    A &= \frac{4\pi^2}{D}\,(I_D + I_0), &
+    B &= \frac{4\pi^2\,(m_1 + m_2)}{D}.
+    \label{eqn:Parameter}
+\end{align}
 
 \begin{table}
   \centering
-  \caption{Eine Beispieltabelle mit Messdaten.}
-  \label{tab:tabelle}
-  \sisetup{table-format=1.1, per-mode=reciprocal}
-  \begin{tblr}{
-      colspec = {S[table-format=3.0] S[table-format=2.1] S},
-      row{1} = {guard, mode=math},
-      vline{4} = {2}{-}{text=\clap{$\pm$}},
-    }
+  \caption{Zweifache Periodendauer $T$ in Abhängigkeit vom Abstand $a$}
+  \label{tab:periodendauer}
+  \begin{tabular}{S[table-format=1.3] S[table-format=2.2]}
     \toprule
-    U \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\micro\ampere} & \SetCell[c=2]{c} N \mathbin{/} \unit{\per\second} & \\
+    {$a \mathbin{/} \si{\meter}$} & {$2 \cdot T \mathbin{/} \si{\second}$} \\
     \midrule
-    360 & 0.1 & 98.3 & 0.9 \\
-    400 & 0.2 & 99.8 & 1.0 \\
-    420 & 0.2 & 99.1 & 0.9 \\
+    0.02 & 4.37 \\
+    0.04 & 4.71 \\
+    0.06 & 5.46 \\
+    0.08 & 6.33 \\
+    0.10 & 6.88 \\
+    0.12 & 7.97 \\
+    0.14 & 8.47 \\
+    0.16 & 9.24 \\
+    0.18 & 10.71 \\
+    0.20 & 11.45 \\
     \bottomrule
-  \end{tblr}
+  \end{tabular}
 \end{table}
 
-Siehe \autoref{fig:plot} und \autoref{tab:tabelle}!
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plot_ID.pdf}
+    \caption{$T^2$ in Abhängigkeit von $a^2$ mit Ausgleichsgerade.}
+    \label{fig:ID}
+\end{figure}
+Aus dem Parameter $A$ \ref{eqn:Parameter} aus der Abbildung \ref{fig:ID} lässt sich nun das Trägheitsmoment $I_D$ durch umstellen bestimmen.
+$I_0$ ist in \ref{eqn:I0} definiert.
+\begin{equation}
+  I_D = \frac{A \cdot D}{4\pi^2} - I_0.
+  \label{eqn:11}
+\end{equation}
+
+%%\subsection{Berechnung von $I_0$}
+Nun wird $I_0$ zunächst berechnet mit \ref{eqn:I0}.
+Einsetzen der Messwerte liefert
+\begin{align}
+    I_0 = \qty{2,9568e-3}{\kilo\gram\meter\squared}.
+\end{align}
+Die Unsicherheit folgt aus der Gaußschen Fehlerfortpflanzung über alle Messgrößen
+\begin{align}
+    \Delta I_0 = \Bigg[
+        &\left(\frac{R_3^2}{4} + \frac{l^2}{12}\right)^2 (\Delta m_3)^2
+        + \left(\frac{m_3 l}{6}\right)^2 (\Delta l)^2
+        + \left(\frac{m_3 R_3}{2}\right)^2 (\Delta R_3)^2 \notag \\
+        &+ \left(\frac{R_1^2}{4} + \frac{h_1^2}{12}\right)^2 (\Delta m_1)^2
+        + \left(\frac{m_1 R_1}{2}\right)^2 (\Delta R_1)^2
+        + \left(\frac{m_1 h_1}{6}\right)^2 (\Delta h_1)^2 \notag \\
+        &+ \left(\frac{R_2^2}{4} + \frac{h_2^2}{12}\right)^2 (\Delta m_2)^2
+        + \left(\frac{m_2 R_2}{2}\right)^2 (\Delta R_2)^2
+        + \left(\frac{m_2 h_2}{6}\right)^2 (\Delta h_2)^2
+    \Bigg]^{1/2} .
+\end{align}
+Durch einsetzen ergibt sich
+\begin{equation}
+    \Delta I_0 = \qty{3,2e-6}{\kilo\gram\meter\squared} .
+\end{equation}
+
+Das Endergebnis für $I_0$ lautet
+\begin{equation}
+    I_0 = \left(\num{2,957} \pm \num{0,003}\right)\cdot 10^{-3}\,\unit{\kilo\gram\meter\squared} .
+\end{equation}
+
+
+Durch Einsetzen von $I_0 = \qty{2,957e-3}{\kilo\gram\meter\squared}$ und all den anderen Werten in \ref{eqn:11} ergibt sich
+\begin{equation}
+    I_D = \qty{3,1e-4}{\kilo\gram\meter\squared}.
+\end{equation}
+Die Unsicherheit folgt aus der Gaußschen Fehlerfortpflanzung
+\begin{equation}
+    \Delta I_D = \sqrt{\left(\frac{D}{4\pi^2}\,\Delta A\right)^2
+        + \left(\frac{A}{4\pi^2}\,\Delta D\right)^2 + \left(\Delta I_0\right)^2}
+        = \qty{2,8e-4}{\kilo\gram\meter\squared},
+\end{equation}
+und das Endergebnis lautet
+\begin{equation}
+    I_D = \qty{3,1 \pm 2,8}{\kilo\gram\meter\squared}\,\cdot 10^{-4}.
+    \label{eqn:ID}
+\end{equation}
+
+
+\subsection{Trägheitsmomente der Körper}
+
+\subsubsection{Zylinder}
+Der Zylinder hat den Radius $r = d/2 = \qty{4(0.0025)}{\centi\meter}$, die Höhe $ h = \qty{14.2(0.005)}{\centi\meter}$
+und das Gewicht $m = \qty{898.1(0.1)}{\gram}$.
+In der Tabelle \ref{tab:periodendauer_kugel} sind die Messwerte für zwei Periodendauern $T$ dargestellt. 
+Als Unsicherheit $\Delta T$ wird eine Reaktionszeit von $\qty{0.25}{\second}$ verwendet.
+\begin{table}
+  \centering
+  \caption{Gemessene zweifache Periodendauer des Zylinders}
+  \label{tab:periodendauer_kugel}
+  \begin{tabular}{S[table-format=2.0] c}
+    \toprule
+    {Messung} & {$2 \cdot T \mathbin{/} \si{\second}$} \\
+    \midrule
+     1 & $2.42 \pm 0.25$ \\
+     2 & $2.45 \pm 0.25$ \\
+     3 & $2.43 \pm 0.25$ \\
+     4 & $2.47 \pm 0.25$ \\
+     5 & $2.44 \pm 0.25$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Für den Mittelwert der Periodendauer ergibt sich $\overline{T} = \qty{1.221(0.125)}{\second}$.
+Umstellen von \ref{eqn:T} nach $I$ liefert die Formel
+\begin{equation}
+    I = \frac{D T^2}{4\pi^2}.
+    \label{eqn:IausT}
+\end{equation}
+Einsetzen der Werte liefert $I = \qty{0.001012}{\kilo\gram\meter\squared}$.
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung bestimmt.
+\begin{equation}
+\Delta I = \sqrt{\left(\frac{T^2}{4\pi^2}\Delta D\right)^2 + \left(\frac{2DT}{4\pi^2}\Delta T\right)^2}
+\end{equation}
+Einsetzen liefert $\Delta I = \qty{0}{\kilo\gram\meter\squared}$ und damit $ I = \qty{0}{\kilo\gram\meter\squared}$, 
+wobei das Eigenträgheitsmoment $I_D = \qty{3,1}{\kilo\gram\meter\squared}\,\cdot 10^{-4}$ noch abgezogen werden muss.
+Damit erhalten wir als Endergebnis für die experimentelle Bestimmung des Trägheitsmoment
+\begin{equation}
+    I = .
+\end{equation}
+
+Als theoretischer Wert ergibt sich mit folgenden Formel aus der Theorie 
+\begin{equation}
+    I = \frac{mr^2}{2}
+\end{equation}
+der Wert $I = \qty{0.00071848}{\kilo\gram\meter\squared}$.
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung berechnet:
+\begin{equation}
+\Delta I = \sqrt{\left(\frac{r^2}{2}\Delta m\right)^2 + \left(mr\Delta r\right)^2}
+\end{equation}
+Dies ergibt $\Delta I = $ und damit $I = \qty{0.00071848}{\kilo\gram\meter\squared}$
+
+\subsubsection{Kugel}
+Die Kugel hat den Umfang $U = \qty{38.5(0.1)}{\centi\meter}$ und das Gewicht $m = \qty{631.9(0.1)}{\gram}$.
+Der Radius $r$ ergibt sich zu $ r = U/2\pi = \qty{6.127(16)}{\centi\meter}$.
+In der Tabelle \ref{tab:periodendauer_kungel} sind die Messwerte für zwei Periodendauern $T$ dargestellt. 
+Als Unsicherheit $\Delta T$ wird eine Reaktionszeit von $\qty{0.25}{\second}$ verwendet.
+
+\begin{table}
+  \centering
+  \caption{Gemessene zweifache Periodendauer der Kugel}
+  \label{tab:periodendauer_kugel}
+  \begin{tabular}{S[table-format=2.0] c}
+    \toprule
+    {Messung} & {$2 \cdot T \mathbin{/} \si{\second}$} \\
+    \midrule
+     1 & $2.14 \pm 0.25$ \\
+     2 & $2.20 \pm 0.25$ \\
+     3 & $2.10 \pm 0.25$ \\
+     4 & $2.11 \pm 0.25$ \\
+     5 & $2.27 \pm 0.25$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Für den Mittelwert der Periodendauer ergibt sich $\overline{T} = \qty{1.082(0.125)}{\second}$.
+Einsetzen der Werte in \ref{eqn:IausT} liefert $I = \qty{0.0007947}{\kilo\gram\meter\squared}$.
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung bestimmt.
+\begin{equation}
+\Delta I = \sqrt{\left(\frac{T^2}{4\pi^2}\Delta D\right)^2 + \left(\frac{2DT}{4\pi^2}\Delta T\right)^2}
+\end{equation}
+Einsetzen liefert $\Delta I = \qty{0}{\kilo\gram\meter\squared}$ und damit $ I = \qty{0}{\kilo\gram\meter\squared}$, 
+wobei das Eigenträgheitsmoment $I_D = \qty{3,1}{\kilo\gram\meter\squared}\,\cdot 10^{-4}$ noch abgezogen werden muss.
+Damit erhalten wir als Endergebnis für die experimentelle Bestimmung des Trägheitsmoment
+\begin{equation}
+    I = .
+\end{equation}
+
+
+Als theoretischer Wert ergibt sich mit folgenden Formel aus der Theorie 
+\begin{equation}
+    I = \frac{2}{5} m r^2
+\end{equation}
+der Wert $I = \qty{0.0009489}{\kilo\gram\meter\squared}$.
+Die Unsicherheit wird mit der Gaußschen Fehlerfortpflanzung berechnet:
+\begin{equation}
+\Delta I = \sqrt{\left(\frac{2r^2}{5}\Delta m\right)^2+\left(\frac{4mr}{5}\Delta r\right)^2}
+\end{equation}
+Dies ergibt $\Delta I = $ und damit $I = \qty{0.00071848}{\kilo\gram\meter\squared}$
+
+
+\subsection{Trägheitsmomente der Holzpuppe}
+
+\subsubsection{Messwerte der Holzpuppe}
+Für das Experiment wurden die einzelnen Teile der Puppe nährungsweise als Zylinder angenommen.
+In der Tabelle \ref{tab:durchmesser_puppe} sind die gemessenen Durchmesser der einzelnen Puppenteile dargestellt.
+\begin{table}
+  \centering
+  \caption{Gemessene Durchmesser der einzelnen Puppenteile}
+  \label{tab:durchmesser_puppe}
+  \begin{tabular}{S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2]}
+    \toprule
+    {$d_{\mathrm{Kopf}} \mathbin{/} \si{\centi\meter}$} & {$d_{\mathrm{Torso}} \mathbin{/} \si{\centi\meter}$} & {$d_{\mathrm{Bein}} \mathbin{/} \si{\centi\meter}$} & {$d_{\mathrm{Arm}} \mathbin{/} \si{\centi\meter}$} \\
+    \midrule
+    3.23 & 3.54 & 1.95 & 1.41 \\
+    2.26 & 3.77 & 1.89 & 1.66 \\
+    3.06 & 3.87 & 1.83 & 1.50 \\
+    2.83 & 2.94 & 1.76 & 1.49 \\
+    3.18 & 3.25 & 1.30 & 0.96 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+In der Tabelle \ref{tab:hoehen_puppe} sind die einzelnen Höhen der Puppenteile dargestellt.
+\begin{table}
+  \centering
+  \caption{Höhen der Puppenteile}
+  \label{tab:hoehen_puppe}
+  \begin{tabular}{S[table-format=2.2] S[table-format=2.2] S[table-format=2.2] S[table-format=2.2]}
+    \toprule
+    {$h_{\mathrm{Kopf}} \mathbin{/} \si{\centi\meter}$} & {$h_{\mathrm{Torso}} \mathbin{/} \si{\centi\meter}$} & {$h_{\mathrm{Bein}} \mathbin{/} \si{\centi\meter}$} & {$h_{\mathrm{Arm}} \mathbin{/} \si{\centi\meter}$} \\
+    \midrule
+    4.42 & 9.66 & 14.37 & 13.84 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Position 1}
+\begin{table}
+  \centering
+  \caption{Zweifache Periodendauer der Puppe in Position 1}
+  \label{tab:periodendauer_pos1}
+  \begin{tabular}{S[table-format=1.0] S[table-format=1.2]}
+    \toprule
+    {Messung} & {$2 \cdot T \mathbin{/} \si{\second}$} \\
+    \midrule
+    1 & 1.4 \\
+    2 & 1.33 \\
+    3 & 1.36 \\
+    4 & 1.34 \\
+    5 & 1.29 \\
+    6 & 1.35  \\
+    7 & 1.40 \\
+    8 & 1.32 \\
+    9 & 1.30 \\
+    10& 1.37 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsubsection{Position 2}
+\begin{table}
+  \centering
+  \caption{Zweifache Periodendauer der Puppe in Position 2}
+  \label{tab:periodendauer_pos1}
+  \begin{tabular}{S[table-format=1.0] S[table-format=1.2]}
+    \toprule
+    {Messung} & {$2 \cdot T \mathbin{/} \si{\second}$} \\
+    \midrule
+    1 & 1.77 \\
+    2 & 1.87 \\
+    3 & 1.87 \\
+    4 & 1.85 \\
+    5 & 1.87 \\
+    6 & 1.83 \\
+    7 & 1.90 \\
+    8 & 1.85 \\
+    9 & 1.88 \\
+    10& 1.80 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

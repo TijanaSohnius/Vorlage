@@ -1,26 +1,91 @@
 \section{Durchführung}
-\label{sec:Durchführung}
 
-Nicht jedes Protokoll muss in der Reihenfolge
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Auswertung
-  \item Diskussion
-\end{itemize}
-geschrieben werden.
-Wenn es der Versuch zu lässt, ist zum Beispiel auch Folgendes möglich:
-\begin{itemize}
-  \item Theorie
-  \item Durchführung
-  \item Material 1
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-  \item Material 2
-  \begin{itemize}
-    \item Auswertung
-    \item Diskussion
-  \end{itemize}
-\end{itemize}
+\subsection{Aufbau}
+Für jeden Teilschritt der Durchführung wird eine Drillachse als Versuchsaufbau verwendet.
+Diese ist innerhalb eines Rahmens drehbar gelagert und über eine Spiralfeder mit dem Rahmen verbunden. 
+Der zu untersuchende Körper wird auf der Achse befestigt. Durch eine Auslenkung aus der Ruhelage wird die Spiralfeder verdrillt, 
+sodass bei anschließendem Loslassen eine Drehschwingung entsteht.
+
+\subsection{Bestimmung der Winkelrichtgröße $D$}
+Zur Bestimmung der Winkelrichtgröße $D$ wird ein Stab waagerecht auf der Drehachse befestigt.
+Nun wird der Stab bei festem Abstand $r = \qty{9,1}{\centi\meter}$ um verschiedene Winkel $\varphi$ ausgelenkt, die an einer Winkelscheibe abgelesen werden.
+Dabei wird die jeweils wirkende Kraft mit einer Federwaage abgelesen, die senkrecht zum Radius der vom Stab beschriebenen Kreisbahn gehalten wird.
+Die Federwaage muss senkrecht zum Radius gehalten werden, damit für den Winkel $\alpha$ zwischen Kraft und Radius $\sin(\alpha) = \sin(\qty{90}{\degree}) = 1$ gilt und somit das maximale Drehmoment $M = F \cdot r \cdot \sin(\alpha)$ wirkt.
+Es werden $10$ verschiedene Messungen für $\qty{10}{\degree} \leq \varphi \leq \qty{100}{\degree}$ durchgeführt.
+
+\subsection{Bestimmung des Eigenträgheitsmoment $I_D$}
+Zur Bestimmung des Eigenträgheitsmoments der Drillachse werden in symmetrischem Abstand $a$ zur Rotationsachse zwei Zylinder
+senkrecht auf den zentrierten Stab gesteckt, wie in Abbildung~\ref{fig:D} zu sehen ist.
+Der Stab wird jeweils um $\varphi = \qty{90}{\degree}$ ausgelenkt und so in Schwingung versetzt.
+Dabei wird mit dem Handy die Zeit für zwei Perioden ($2T$) gemessen.
+Der Abstand $a$ wird variiert. Es werden insgesamt 10 Messungen durchgeführt, wobei $a$ bei $\qty{2}{\centi\meter}$ startet und jeweils um $\qty{2}{\centi\meter}$ erhöht wird.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, angle=-90]{Eigenträgheitsmoment.jpeg}
+    \caption{Versuchsaufbau Bestimmung Eigenträgheitsmoment.}
+    \label{fig:D}
+\end{figure}
+
+Zum Schluss werden die beiden verwendeten Zylinder gewogen, um ihre Masse zu bestimmen.
+Mit einer Schieblehre werden jeweils der Durchmesser $d$ und die Höhe $h$ gemessen.
+Für den Stab werden die Länge mit einem Maßband, die Masse mit einer Waage und der Durchmesser mit einer Schieblehre bestimmt.
+
+\subsection{Bestimmung des Trägheitsmoment von zwei Körpern}
+Nun wird auf der Drillachse zunächst ein Zylinder befestigt, wie in Abbildung~\ref{fig:bild1} dargestellt.
+Der Zylinder wird um $\varphi = \qty{90}{\degree}$ aus der Ruhelage ausgelenkt und zum Schwingen gebracht.
+Dabei wird mit einem Handy die Zeit für zwei Perioden ($2T$) gemessen.
+Dieser Vorgang wird fünfmal wiederholt.
+Der gleiche Vorgang wird anschließend für die Kugel durchgeführt, wie in Abbildung~\ref{fig:bild2} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, angle=-90]{Zylinder.jpeg}
+        \caption{Versuchsaufbau Zylinder.}
+        \label{fig:bild1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, angle=-90]{Kugel.jpeg}
+        \caption{Versuchsaufbau Kugel.}
+        \label{fig:bild2}
+    \end{minipage}
+\end{figure}
+
+Zum Schluss werden Kugel und Zylinder gewogen, um ihre Masse zu bestimmen.
+Mit einer Schieblehre werden die Höhe und der Durchmesser des Zylinders bestimmt.
+Der Radius der Kugel ist zu groß, um mit der Schieblehre gemessen zu werden.
+Deswegen wird der Umfang bestimmt, indem ein Kabel um die Kugel gewickelt und anschließend dessen Länge gemessen wird.
+
+\subsection{Bestimmung des Trägheitsmoment von einer Holzpuppe}
+Nun soll das Trägheitsmoment einer Holzpuppe in zwei verschiedenen Positionen bestimmt werden.
+Dafür wird die Puppe zunächst in Position $1$ gebracht und auf der Drillachse befestigt, wie in Abbildung~\ref{fig:bild11} dargestellt.
+Die Puppe wird um $\varphi = \qty{90}{\degree}$ ausgelenkt und in Schwingung versetzt.
+Dabei wird mit dem Handy die Zeit für zwei Perioden ($2T$) gemessen.
+Die Messung wird zehnmal wiederholt.
+Anschließend wird die Puppe in Position $2$ gebracht, wie in Abbildung~\ref{fig:bild22} dargestellt, und der gesamte Vorgang wird wiederholt.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, angle=-90]{Position1.jpeg}
+        \caption{Position 1 der Puppe.}
+        \label{fig:bild11}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, angle=-90]{Position2.jpeg}
+        \caption{Position 2 der Puppe.}
+        \label{fig:bild22}
+    \end{minipage}
+\end{figure}
+
+Zum Schluss wird die Puppe näherungsweise in Zylinder eingeteilt, um die Berechnung des Trägheitsmoments in der Theorie zu vereinfachen.
+Dabei besteht die Einteilung aus dem Kopf, dem Torso, zwei symmetrischen Beinen und zwei symmetrischen Armen.
+Mit einer Schieblehre wird für jedes Teil der Durchmesser fünfmal an verschiedenen Stellen gemessen sowie die Höhe bestimmt.
+Zuletzt wird die gesamte Puppe mit einer Waage gewogen, um ihre Masse zu bestimmen.
