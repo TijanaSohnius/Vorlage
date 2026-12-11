@@ -1,6 +1,37 @@
 \section{Zielsetzung}
 Ziel des Versuchs ist es, experimentell zu untersuchen, ob die oszillatorische Bewegung der Atome bzw. Moleküle in einem Festkörper mithilfe der klassischen Physik oder auf Grundlage der Quantenmechanik beschrieben werden kann.\\
+
 \section{Theorie}
 \label{sec:Theorie}
+Es soll untersucht werden, ob die oszillatorische Bewegungen der Atome bzw. Moleküle in einem Festkörper mithilfe der klassischen Physik oder der Quantenmechanik beschrieben werden können. Dies kann experimentell durch die Untersuchung der aufgenommenen Wärmeenergie bei einer Temperaturerhöhung überprüft werden. Dabei gilt für die spezifische Wärmekapazität: \\
+\begin{equation}
+   \Delta Q = m \cdot c \cdot \Delta T
+\end{equation}
+mit der Einheit $\unit{\joule\per\kilogram\per\kelvin}$
 
-\cite{sample}
+\subsection{Klassische Beschreibung - Dulong-Petsches Gesetz}
+In einem Festkörper sind die Atome durch Kräfte an ihre festen Gitterplätze gebunden, weswegen sie sich nicht frei bewegen. Dabei ist die Rückstellkraft proportional zur Auslenkung, wodurch jedes Atom näherungsweise eine harmonische Schwingung ausführt.\\
+Während dieser Schwingung wird die Energie des Atoms ständig zwischen kinetischer und potenzieller Energie umgewandelt. Je nach Position innerhalb der Schwingung besitzt das Atom unterschiedlich viel kinetische und potenzielle Energie. Betrachtet man den Durchschnitt über eine gesamte Schwingungsperiode $\tau$, also die zeitliche Mittelung, sind beide Energieanteile gleich groß $\langle E_{\text{kin}} \rangle = \langle E_{\text{pot}} \rangle$. Daraus folgt für die mittlere innere Energie:
+ \begin{equation}
+   \langle u \rangle = 2 \langle E_{\text{kin}} \rangle
+\end{equation}
+Nach dem Äquipartitionstheorem bekommt ein Atom im Durchschnitt für jede unabhängige Bewegungsrichtung eine kinetische Energie. Da bei einer Schwingung zusätzlich genauso viel potenzielle Energie vorhanden ist wie kinetische Energie, verdoppelt sich dieser Energieanteil.
+ \begin{equation}
+   \langle u_{1\,\text{Richtung}} \rangle = 2 \cdot \frac{1}{2} kT = kT
+\end{equation}
+Da jedes Atom drei Schwingungsfreiheitsgrade besitzt, ergibt sich für die mittlere innere Energie eines Atoms der Wert $3kT$\\
+Rechnet man diese Energie von einem einzelnen Atom auf ein ganzes Mol mit $N_L$ Atomen hoch und nutzt den Zusammenhang $ N_L \cdot k = R$ mit der allgemeinen Gaskonstante R, ergibt sich für die mittlere innere Energie eines Mols der Ausdruck 
+ \begin{equation}
+   C_V = 3R
+\end{equation}
+
+\subsection{Quantenmechanische Korrektur (Einstein-Modell)}
+\subsection{Messung der spezifischen Wärmekapazität fester Körper mit dem Mischungskalorimeter}
+Die Wärmekapazität kann auf zwei verschiedene Arten bestimmt werden. Dabei wird zwischen $C_V$ und $C_P$ unterschieden. Eine Messung bei konstantem Volumen $C_V$ ist experimentell jedoch schwierig, da extrem hohe Drücke erforderlich wären, um die thermische Ausdehnung der Probe bei Erwärmung zu unterbinden. In der Praxis misst man daher deutlich einfacher bei konstantem Druck $C_P$.
+Zwischen beiden Wärmekapazitäten besteht der mathematischer Zusammenhang:
+ \begin{equation}
+   C_P - C_V = 9 \alpha^2 \kappa V_0 T
+\end{equation}
+
+durch den sie ineinander umgerechnet werden können.
+
