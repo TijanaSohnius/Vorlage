@@ -1,55 +1,56 @@
 \section{Durchführung}
 
 \subsection{Aufbau und verwendete Geräte}
-Für die Bestimmung unserer Messwerte benutzten wir für alle der nachfolgenden Teilschritte der Durchführung den gleichen Grundaufbau, welcher 
-in der Abbildung \ref{fig:Aufbau} dargestellt ist. Rechts war ein Zweikanal-Oszilloskop und links war ein Funktionsgenerator, welcher 
-Sinus-, Rechteck- und Dreiecksspannung erzeugen kann. Der Generator hatte dabei einen Innenwiderstand von $R_{\mathrm{i}} =\qty{600}{\ohm}$. Rechts daneben war in der Frontplatte eine Schaltungsbox mit RC Hoch- und Tiefpass. 
+Für die Bestimmung der Messwerte wird für alle nachfolgenden Teilschritte der Durchführung der gleiche Grundaufbau verwendet, welcher 
+in der Abbildung \ref{fig:Aufbau} dargestellt wird. Es wird ein Zweikanal-Oszilloskop und ein Funktionsgenerator, mit dem 
+Sinus-, Rechteck- und Dreiecksspannung erzeugt werden können, verwendet. Der Innenwiderstand des Generators wird dabei mit $R_{\mathrm{i}} =\qty{600}{\ohm}$ angegeben. Rechts daneben wird eine in die Frontplatte eingelassene Schaltungsbox mit RC-Hoch- und Tiefpass verwendet. 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Aufbau1.jpg}
-  \caption{Versuchsaufbau.}
+  \caption{Versuchsaufbau (eigene Aufnahme).}
   \label{fig:Aufbau}
 \end{figure}
-Für die Durchführung wurde durchgehend der RC-Tiefpass verwendet. Über ein BNC-Kabel war der Funktionsgenerator mit dem Eingang des Tiefpasses verbunden.
-Der Ausgang des Tiefpasses war mit dem ersten Kanal des Oszilloskops verbunden.
+Für die Durchführung wird durchgehend der RC-Tiefpass verwendet. Über ein BNC-Kabel wird der Funktionsgenerator mit dem Eingang des Tiefpasses verbunden.
+Der Ausgang des Tiefpasses wird mit dem ersten Kanal des Oszilloskops verbunden.
 
 
 \subsection{Bestimmung der Zeitkonstanten aus der Kondensatorentladung}
-In Abbildung \ref{fig:Entladung} ist die Kondensatorentladung in Abhängigkeit von der Zeit auf dem Oszilloskop dargestellt. Dafür wurde über den Funktionsgenerator eine 
-Rechteckspannung angelegt. Solange die Rechteckspannung auf ihrem Maximalwert verharrte lud sich der Kondensator auf und sobald sie auf null zurücksprang begann der
-Entladevorgang. In der Abbildung \ref{fig:Entladung} ist nur der Entladevorgang dargestellt, da wir nur diesen zum auswerten benötigten.
+In Abbildung \ref{fig:Entladung} wird die Kondensatorspannung in Abhängigkeit von der Zeit auf dem Oszilloskop dargestellt. Dafür wird über den Funktionsgenerator eine 
+Rechteckspannung angelegt. Solange die Rechteckspannung auf ihrem Maximalwert verharrt, wird der Kondensator aufgeladen, und sobald sie auf null zurückspringt, beginnt der
+Entladevorgang. In der Abbildung \ref{fig:Entladung} wird nur der Entladevorgang dargestellt, da nur dieser zur Auswertung benötigt wird.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Entladung.jpg}
-  \caption{Kondensatorentladung.}
+  \caption{Kondensatorentladung (eigene Aufnahme).}
   \label{fig:Entladung}
 \end{figure}
-Am Oszilloskop wurde für den ersten Kanal ein Ablenkkoeffizient von \qty{0,5}{\volt} pro Skalenteil und eine Zeitablenkung von \qty{50}{\micro\second} pro Skalenteil eingestellt.
-Die Nulllinie entnahm man aus der Abbildung \ref{fig:Entladung} dort wo die Entladungskurve asymptotisch abflachte.
-Als Messwerte wurden nun für verschiedene Zeitabschnitte $t$ der Entladung die Kondensatorspannung $U_c(t)$ abgelesen.
-
+Am Oszilloskop wird für den ersten Kanal ein Ablenkkoeffizient von \qty{0,5}{\volt} pro Skalenteil und eine Zeitablenkung von \qty{50}{\micro\second} pro Skalenteil eingestellt.
+Die Nulllinie wird aus der Abbildung \ref{fig:Entladung} an der Stelle entnommen, an der die Entladungskurve asymptotisch abflacht.
+Als Messwerte wird nun für verschiedene Zeitabschnitte $t$ der Entladung die Kondensatorspannung $U_c(t)$ abgelesen.
 
 \subsection{Frequenzabhängigkeit der Amplitude und der Phasenverschiebung}
-Zusätzlich wurde der Funktionsgenerator über ein BNC-Kabel mit dem
+Zusätzlich wird der Funktionsgenerator über ein BNC-Kabel mit dem
 zweiten Kanal des Oszilloskops verbunden, sodass Generator- und
 Kondensatorspannung gleichzeitig dargestellt und hinsichtlich Amplitude
-und Phasenverschiebung verglichen werden konnten. Am Funktionsgenerator
-wurde eine Sinusspannung eingestellt. Anschließend wurde die Frequenz
-über drei Zehnerpotenzen variiert. Für jede Frequenz wurden die
+und Phasenverschiebung verglichen werden können. Am Funktionsgenerator
+wird eine Sinusspannung eingestellt. Anschließend wird die Frequenz
+über drei Zehnerpotenzen variiert. Für jede Frequenz werden die
 Amplitude der Kondensatorspannung sowie der zeitliche Abstand $a$
 zwischen den Maxima der Generator- und der Kondensatorspannung
 gemessen.
+
 \subsection{RC-Schaltkreis als Integrator}
-Am Funktionsgenerator wurde eine Frequenz von $f = \qty{10}{\kilo\hertz}$
-eingestellt, da sich beim Ausprobieren gezeigt hatte, dass diese für die
-Integration geeignet ist. Anschließend wurden der Reihe nach eine
+Am Funktionsgenerator wird eine Frequenz von $f = \qty{10}{\kilo\hertz}$
+eingestellt, da diese für die
+Integration geeignet ist. Anschließend werden der Reihe nach eine
 Rechteck-, eine Sinus- und eine Dreiecksspannung erzeugt und jeweils ein
 Bild des Oszilloskopschirms gemacht.
-In Abbildung \ref{fig:Integrator} sieht man beispielsweise den Oszilloskopschirm für die Rechteckspannung.
-Die Anderen Beispiele sind in der Auswertung.
+In Abbildung \ref{fig:Integrator} wird beispielsweise der Oszilloskopschirm für die Rechteckspannung dargestellt.
+Die anderen Beispiele werden in der Auswertung aufgeführt.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Integrator.jpg}
-  \caption{Versuchsaufbau Integration der Rechteckspannung.}
+  \caption{Versuchsaufbau Integration der Rechteckspannung (eigene Aufnahme).}
   \label{fig:Integrator}
 \end{figure}
+
