@@ -1,8 +1,143 @@
 \section{Zielsetzung}
 Ziel des Versuches ist es, das Trägheitsmoment verschiedener Körper mithilfe der Periodendauer $T$ einer Drehschwingung zu
 bestimmen und mit theoretisch berechneten Werten zu vergleichen.
-Zudem soll der Satz von Steiner verifiziert werden.
 
 \section{Theorie}
 
+\subsection{Drehmoment}
+Das Drehmoment beschreibt die Drehwirkung einer Kraft auf einen Körper
+bezüglich eines bestimmten Bezugspunktes oder einer Drehachse.
+Das Drehmoment $M$ ist definiert als 
+\begin{equation}
+    \vec{M} = \vec{r} \times \vec{F}.
+    \label{eqn:Drehmoment1}
+\end{equation}
+Dabei ist $\vec{F}$ die wirkende Kraft und $\vec{r}$ die Richtung vom Drehpunkt zum Angriffspunkt der Kraft.
+Durch bilden des Betrags ergibt sich
+\begin{equation}
+    M = F \cdot r \cdot \sin(\varphi).
+    \label{eqn:Drehmoment2}
+\end{equation}
+Hierbei ist $\varphi$ der Winkel zwischen der angreifenden Kraft $F$ und dem Hebelarm $r$.
+Für $\varphi = 90^\circ = \frac{\pi}{2}$ wird der Sinus $1$ und es ergibt sich
+\begin{equation}
+    M = F \cdot r.
+    \label{eqn:Drehmoment3}
+\end{equation}
 
+
+\subsection{Trägheitsmoment}
+\label{sec:traegheitsmoment}
+
+Das Trägheitsmoment $I$ beschreibt den Widerstand eines Körpers gegenüber einer Rotation
+um eine Drehachse. 
+Für eine punktförmige Masse $m$ im Abstand $r$ von der Drehachse gilt:
+\begin{equation}
+    I = m\,r^2
+    \label{eqn:I_punkt}
+\end{equation}
+
+Bei einem starren Körper, der um eine feste Achse rotiert, bewegen sich alle
+Masseelemente $m_i$ mit der gleichen Winkelgeschwindigkeit $\omega$ um diese Achse. Das
+Gesamtträgheitsmoment ergibt sich dann aus der Summe über alle Masseelemente, wobei $r_i$
+deren jeweiliger Abstand von der Drehachse ist:
+\begin{equation}
+    I = \sum_i r_i^2 \, m_i
+    \label{eqn:I_summe}
+\end{equation}
+
+Für eine kontinuierliche Massenverteilung geht die Summe im Grenzfall infinitesimaler
+Massenelemente $\mathrm{d}m$ in ein Integral über:
+\begin{equation}
+    I = \int r^2 \, \mathrm{d}m
+    \label{eqn:I_integral}
+\end{equation}
+
+Bei zusammengesetzten Körpern kann man diese in einfache Teilkörper zerlegen und deren
+Trägheitsmomente addieren.
+
+\subsection{Trägheitsmoment verschiedener Körper}
+\label{sec:Körper}
+Für geometrisch einfache Körper mit homogener Massenverteilung lässt sich das
+Trägheitsmoment bezüglich einer Achse durch den Schwerpunkt aus \autoref{eqn:I_integral}
+berechnen. Die Ergebnisse für verschiedene Körper kann man aus \autoref{fig:TrägheitBsp} entnehmen.
+
+Für eine Vollkugel der Masse $m$ und dem Radius $R$ gilt bei Rotation um eine Achse
+durch den Mittelpunkt:
+\begin{equation}
+    I_{\mathrm{K}}  = \frac{2}{5}\,m\,R^2
+    \label{eq:I_kugel}
+\end{equation}
+
+Für einen Vollzylinder der Masse $m$ und dem Radius $R$ gilt bei Rotation um die
+Symmetrieachse (Längsachse):
+\begin{equation}
+    I_z = \frac{m\,R^2}{2}
+    \label{eq:I_zyl_z}
+\end{equation}
+
+Für einen Vollzylinder der Masse $m$, dem Radius $R$ und der Höhe $h$ gilt bei Rotation
+um eine Achse senkrecht zur Symmetrieachse durch den Schwerpunkt (Querachse):
+\begin{equation}
+    I_{z,h} = m\left(\frac{R^2}{4} + \frac{h^2}{12}\right)
+    \label{eq:I_zyl_h}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TrägheitsmomenteKörper.png}
+    \caption{Trägheitsmoment für verschiedene Körper. \cite{v101_anleitung}}
+    \label{fig:TrägheitBsp}
+\end{figure}
+
+\subsection{Satz von Steiner}
+Das Trägheitsmoment ist immer abhängig von der Lage der Drehachse.
+Geht die Drehachse nicht durch den Körperschwerpunkt,
+sondern ist parallel um den Abstand $a$ verschoben,
+muss der folgende Satz von Steiner zum berechnen des Trägheitsmoments verwendet werden.
+\begin{equation}
+    I = I_S + m a^2
+    \label{eqn:Steiner}
+\end{equation}
+Hierbei ist $m$ die Masse des Körper, $I_S$ das Trägheitsmoment für die Drehachse durch den Körper Schwerpunkt.
+
+\subsection{Drehschwingung}
+Wird ein Körper um $\varphi$ aus seiner Ruhelage ausgelenkt wirkt dem Körper ein
+rücktreibender Drehmoment entgegen, wodurch es zu einer Drehschwingung kommt.
+Das rücktreibende Drehmoment ist
+\begin{equation}
+    M = -D\,\varphi
+    \label{eqn:MRück}
+\end{equation}
+mit der Winkelrichtgröße $D$.
+
+Mit $M = I\,\ddot{\varphi}$ ergibt sich die Differentialgleichung einer harmonischen Schwingung
+\begin{equation}
+    \ddot{\varphi} + \frac{D}{I}\,\varphi = 0 .
+    \label{eqn:DGL}
+\end{equation}
+Mit der Lösung
+\begin{equation}
+    \varphi(t) = \varphi_0 \cos(\omega_0 t + \delta)
+    \qquad\text{mit}\qquad
+    \omega_0 = \sqrt{\frac{D}{I}} ,
+    \label{eq:loesung_schwingung}
+\end{equation}
+wobei $\varphi_0$ die Amplitude und $\delta$ die Phasenverschiebung ist. 
+Mit $T = 2\pi/\omega_0$ folgt für die Periodendauer
+\begin{equation}
+    T = 2\pi\sqrt{\frac{I}{D}} .
+    \label{eqn:T1}
+\end{equation}
+
+\subsection{Winkelrichtgröße}
+\label{sec:winkelrichtgroesse}
+
+Greift an der Drillachse im Abstand $r$ senkrecht zum Radius die Kraft $F$ an, wirkt das
+Drehmoment $M = F \cdot r$ \autoref{eqn:Drehmoment3}. Im Gleichgewicht kompensiert es das rücktreibende Drehmoment
+der Feder $M = D \cdot \varphi$ \autoref{eqn:MRück}. 
+Gleichsetzen und umstellen nach $D$ ergibt
+\begin{equation}
+  D = \frac{F \cdot r}{\varphi} .
+  \label{eqn:D1}
+\end{equation}

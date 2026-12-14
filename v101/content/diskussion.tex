@@ -1,2 +1,56 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+
+\subsection{Vergleich der ermittelten Trägheitsmomente}
+\begin{table}[H]
+  \centering
+  \caption{Gegenüberstellung der experimentell und theoretisch bestimmten Trägheitsmomente.}
+  \label{tab:vergleich}
+  \begin{tabular}{l
+                  S[table-format=1.1(1)]
+                  S[table-format=1.2(2)]}
+    \toprule
+    {Körper} &
+    {$I_\text{exp} \mathbin{/} \qty{e-4}{\kilo\gram\meter\squared}$} &
+    {$I_\text{theo} \mathbin{/} \qty{e-4}{\kilo\gram\meter\squared}$} \\
+    \midrule
+    Zylinder       & 7.7(31) & 7.185(9)  \\
+    Kugel          & 5.5(30) & 9.49(5)   \\
+    Puppe, Pos.~1  & 0.7(26) & 3.16(45)  \\
+    Puppe, Pos.~2  & 3.4(28) & 4.45(45)  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Um die Messwerte quantitativ zu vergleichen, wird die prozentuale Abweichung zwischen dem experimentell bestimmten Wert $I_\text{exp}$ und dem theoretischen Wert $I_\text{theo}$ betrachtet. Sie ist definiert als
+
+\begin{equation}
+  \Delta_\% = \frac{\left| I_\text{exp} - I_\text{theo} \right|}{I_\text{theo}} \cdot \qty{100}{\percent}.
+\end{equation}
+
+Mit den Werten aus Tabelle~\ref{tab:vergleich} ergibt sich für den Zylinder eine Abweichung von
+$\Delta_\% = \qty{7,2}{\percent}$. Die Messung liegt somit nur geringfügig über dem Theoriewert.
+Bei der Kugel weicht der experimentelle Wert mit $\Delta_\% = \qty{42,0}{\percent}$ deutlich
+vom theoretischen Wert ab, wobei er unterhalb der Theorie liegt. Für die Holzpuppe
+beträgt die Abweichung in Position~1 $\Delta_\% = \qty{77,8}{\percent}$ und in Position~2
+$\Delta_\% = \qty{23,6}{\percent}$; auch hier liegen beide Messwerte unter den
+theoretischen Werten. Die Abweichung ist also beim Zylinder am kleinsten und bei der
+Puppe in Position~1, die das kleinste Trägheitsmoment besitzt, am größten. Dies passt dazu, dass der
+Fehler des Eigenträgheitsmoments $I_D$ umso stärker ins Gewicht fällt, je kleiner das
+gemessene Trägheitsmoment ist.
+
+\subsection{Fehleranalyse}
+
+Eine Fehlerquelle des Versuchs ist die Zeitmessung. Die Periodendauern wurden mit der Stoppuhr eines Handys von Hand gemessen. Dabei wurde eine Reaktionszeit von $\qty{0,25}{\second}$ als Unsicherheit angesetzt. Gemessen wurde nur die Zeit für zwei Perioden, die bei der Kugel und der Puppe nur etwa $\qty{0,7}{\second}$ bis $\qty{1,2}{\second}$ beträgt. Die relative Unsicherheit der Zeitmessung liegt damit bei etwa $\qty{10}{\percent}$ bis $\qty{19}{\percent}$ und geht wegen $I \propto T^2$ doppelt in das Trägheitsmoment ein. Bei den Messungen zur Bestimmung von $I_D$ sind die Perioden mit bis zu $\qty{11}{\second}$ länger, sodass der relative Zeitfehler dort deutlich kleiner ist. Ein weiterer Einfluss ist, dass eine reibungsfreie, harmonische Schwingung angenommen wird. In der Realität treten jedoch Luft- und Lagerreibung auf, und die Spiralfeder verhält sich bei der verwendeten Auslenkung von $\varphi = \qty{90}{\degree}$ möglicherweise nicht mehr exakt linear. Beides kann die gemessene Periodendauer systematisch verändern.
+Auch die Bestimmung der Winkelrichtgröße $D$ ist fehlerbehaftet. Die Kraft wurde mit einer Federwaage mit einer Ablesegenauigkeit von $\qty{0,005}{\newton}$ gemessen. Bei kleinen Auslenkungen beträgt die relative Unsicherheit der Kraft dadurch bis zu $\qty{10}{\percent}$.
+Die größte Unsicherheit der Auswertung kommt vom Eigenträgheitsmoment $I_D$ der Drillachse. Es wurde über den Achsenabschnitt $A$ der Ausgleichsgeraden in Abbildung~\ref{fig:ID} bestimmt. Die Messpunkte liegen im Bereich kleiner $a^2$ dicht beieinander. Außerdem ergibt sich $I_D$ als Differenz zweier fast gleich großer Zahlen, nämlich $A \cdot D / 4\pi^2 \approx \qty{3,2e-3}{\kilo\gram\meter\squared}$ und $I_0 = \qty{2,957e-3}{\kilo\gram\meter\squared}$. Schon eine kleine relative Unsicherheit von $A$ führt deshalb zu einer sehr großen relativen Unsicherheit von $I_D = (2,4 \pm 2,3) \cdot \qty{e-4}{\kilo\gram\meter\squared}$, die etwa $\qty{96}{\percent}$ beträgt. Zusätzlich liegen einige Messpunkte im mittleren Bereich der Geraden systematisch oberhalb der Ausgleichsgeraden. Das spricht dafür, dass entweder die Reaktionszeit oder die Reibung die Messung beeinflusst hat oder dass die Abstände $a$ nicht exakt eingestellt wurden. Da $I_D$ von jeder experimentellen Messung abgezogen wird, überträgt sich dessen Unsicherheit auf alle Ergebnisse und ist die Hauptursache für die großen Fehlerbalken in Tabelle~\ref{tab:vergleich}. Dass drei der vier experimentellen Werte unter den theoretischen liegen, deutet darauf hin, dass $I_D$ systematisch zu groß bestimmt wurde.\\
+Bei den theoretischen Werten spielen vor allem die Näherungen eine Rolle. Die Masse der Kugel und des Zylinders wurde auf $\qty{0,1}{\gram}$ genau bestimmt, und die Schieblehre hat eine Genauigkeit von $\qty{0,0025}{\centi\meter}$ bis $\qty{0,005}{\centi\meter}$. Dadurch sind die theoretischen Werte für Zylinder und Kugel sehr genau, mit einer relativen Unsicherheit von weniger als $\qty{1}{\percent}$. Der Radius der Kugel wurde jedoch indirekt über den Umfang bestimmt, den ein um die Kugel gewickeltes Kabel angibt. Dieses Verfahren ist deutlich ungenauer als eine direkte Messung. Außerdem wurde die Kugel als homogen angenommen, obwohl sie für die Befestigung auf der Drillachse vermutlich eine Bohrung besitzt, die das Trägheitsmoment verändert.
+Bei der Holzpuppe ist die Näherung durch Zylinder die größte Fehlerquelle. Die Körperteile sind nicht perfekt zylinderförmig, die Durchmesser schwanken, und die Gelenke sowie die Verbindungen zwischen den Körperteilen werden nicht berücksichtigt. Dies zeigt sich in den Standardfehlern der gemittelten Radien von etwa $\qty{6}{\percent}$ bis $\qty{7}{\percent}$. Zudem wurde eine homogene Dichte angenommen, um die Massen der Einzelteile aus ihren Volumenanteilen zu bestimmen. Da Kopf, Torso und Gliedmaßen aus unterschiedlich dichtem Holz oder mit Hohlräumen gefertigt sein können, ist diese Annahme nur eine Näherung. Die Abstände $a_\text{Bein}$ und $a_\text{Arm}$ und die Ausrichtung der Puppe auf der Drillachse konnten nur ungefähr bestimmt werden. Besonders in Position~2, in der die Beine senkrecht zur Drehachse abstehen, kann eine kleine Schiefstellung die Periodendauer beeinflussen, weil große Hebelarme quadratisch eingehen.\\
+Für eine genauere Messung wäre es sinnvoll, die Periodendauer über mehr Perioden (zum Beispiel $10T$) zu messen oder eine Lichtschranke zu verwenden, damit der Einfluss der Reaktionszeit kleiner wird. Außerdem sollte $D$ mit einer feiner skalierten Kraftmessung bestimmt werden. Für $I_D$ wäre eine direkte Messung der leeren Drillachse oder mehr Messpunkte bei kleinen und mittleren Abständen $a$ sinnvoll.
+
+\subsection{Fazit}
+
+Ziel des Versuchs war es, Trägheitsmomente über die Periodendauer einer Drehschwingung zu bestimmen und mit theoretischen Werten zu vergleichen. Die Winkelrichtgröße der Drillachse ergab sich zu $D = \qty{0,0268 \pm 0,0005}{\newton\meter}$. Alle experimentellen Trägheitsmomente von Zylinder, Kugel und Holzpuppe stimmen im Rahmen ihrer Unsicherheiten mit der Theorie überein, wobei die Abweichungen zwischen $\qty{7}{\percent}$ und $\qty{78}{\percent}$ liegen.
+Die Aussagekraft ist jedoch durch die große Unsicherheit des Eigenträgheitsmoments $I_D = (2,4 \pm 2,3) \cdot \qty{e-4}{\kilo\gram\meter\squared}$ begrenzt.
+Qualitativ konnten der Zusammenhang $T \propto \sqrt{I}$ bestätigt werden, was sich auch an der Puppe zeigt, deren Trägheitsmoment in Position~2 sowohl im Experiment als auch in der Theorie größer ist als in Position~1. 
+Für genauere Ergebnisse müsste vor allem die Zeitmessung verbessert und $I_D$ präziser bestimmt werden.
