@@ -19,19 +19,32 @@ Nach dem Äquipartitionstheorem bekommt ein Atom im Durchschnitt für jede unabh
  \begin{equation}
    \langle u_{1\,\text{Richtung}} \rangle = 2 \cdot \frac{1}{2} kT = kT
 \end{equation}
-Da jedes Atom drei Schwingungsfreiheitsgrade besitzt, ergibt sich für die mittlere innere Energie eines Atoms der Wert $3kT$\\
-Rechnet man diese Energie von einem einzelnen Atom auf ein ganzes Mol mit $N_L$ Atomen hoch und nutzt den Zusammenhang $ N_L \cdot k = R$ mit der allgemeinen Gaskonstante R, ergibt sich für die mittlere innere Energie eines Mols der Ausdruck 
+Da jedes Atom drei Schwingungsfreiheitsgrade besitzt, ergibt sich für die mittlere innere Energie eines Atoms der Wert $3kT$.\\
+Rechnet man diese Energie von einem einzelnen Atom auf ein ganzes Mol mit $N_L$ Atomen hoch und nutzt den Zusammenhang $ N_L \cdot k = R$ mit der allgemeinen Gaskonstante R, ergibt sich für die mittlere innere Energie eines Mols der Ausdruck:
  \begin{equation}
    C_V = 3R
 \end{equation}
 
 \subsection{Quantenmechanische Korrektur (Einstein-Modell)}
+Bei hohen Temperaturen ist genügend Wärmeenergie vorhanden, sodass die Atome die klassische Annahme von $C_V = 3R$ erfüllen. Bei tiefen Temperaturen reicht die vorhandene Energie jedoch oft nicht mehr aus, um die Atome stärker zum Schwingen anzuregen. Dadurch wird die Atomwärme immer kleiner und nähert sich für $T \rightarrow 0$ dem Wert null. Dieses Verhalten lässt sich mit der klassischen Physik nicht erklären.\\
+Die Quantenphysik erklärt dieses Verhalten. Atome können Energie nicht in beliebig kleinen Mengen aufnehmen oder abgeben. Sie können nur bestimmte feste Energiemengen aufnehmen, die Vielfache von $\hbar\omega$ sind. Wenn die vorhandene Wärmeenergie nicht ausreicht, um ein Atom stärker anzuregen, bleibt die Schwingung auf ihrem bisherigen Energieniveau.\\
+Dabei ist $\hbar$ das reduzierte Plancksche Wirkungsquantum und $\omega$ die Schwingungsfrequenz. Unter Berücksichtigung der Boltzmann-Verteilung ergibt sich für die mittlere Energie eines quantenmechanischen Oszillators:
+\begin{equation}
+   \overline{u_{qu}} = \frac{\hbar\omega}{\exp\left(\frac{\hbar\omega}{kT}\right)-1}
+\end{equation}
+Daraus folgt für die mittlere innere Energie eines Festkörpers pro Mol:
+\begin{equation}
+   \langle u_{\mathrm{qu}}\rangle = \frac{3N_L\hbar\omega}{\exp\left(\frac{\hbar\omega}{kT}\right)-1}
+\end{equation}
+Im Gegensatz zur klassischen Physik hängt die innere Energie somit nicht mehr linear von der Temperatur ab. Für hohe Temperaturen ($kT \gg \hbar\omega$) nähert sich die quantenmechanische Beschreibung dem klassischen Ergebnis $\langle U_{\mathrm{kl}}\rangle = 3RT$
+an. Bei tiefen Temperaturen geht die mittlere Energie dagegen gegen null, womit die Abnahme der Wärmekapazität erklärt werden kann.\\
+Die Einstein-Theorie stellt also nur eine Näherung dar. Da ein Kristall nicht mit einer einzigen Frequenz schwingt, sondern ein ganzes Spektrum unterschiedlicher Eigenfrequenzen besitzt. Dies führt insbesondere bei tiefen Temperaturen zu Abweichungen vom Einstein-Modell.\\
+
 \subsection{Messung der spezifischen Wärmekapazität fester Körper mit dem Mischungskalorimeter}
 Die Wärmekapazität kann auf zwei verschiedene Arten bestimmt werden. Dabei wird zwischen $C_V$ und $C_P$ unterschieden. Eine Messung bei konstantem Volumen $C_V$ ist experimentell jedoch schwierig, da extrem hohe Drücke erforderlich wären, um die thermische Ausdehnung der Probe bei Erwärmung zu unterbinden. In der Praxis misst man daher deutlich einfacher bei konstantem Druck $C_P$.
 Zwischen beiden Wärmekapazitäten besteht der mathematischer Zusammenhang:
  \begin{equation}
    C_P - C_V = 9 \alpha^2 \kappa V_0 T
 \end{equation}
-
-durch den sie ineinander umgerechnet werden können.
+durch den sie ineinander umgerechnet werden können \cite{v201_anleitung}. 
 
