@@ -2,9 +2,220 @@
 \label{sec:Auswertung}
 
 \subsection{Bestimmung der Wärmekapazität des Kalorimeters}
+Zur Berechnung wird die folgende Formel x aus der Theorie verwendet:
+\begin{equation}
+  K 
+\end{equation}
+Die Messwerte der drei Durchführungen zur Bestimmung der Wärmekapazität des Kalorimeters sind in \autoref{tab:sechs} aufgeführt.
+Hierbei ist $T_{\mathrm{warm}}$ die Temperatur des warmen Wassers, $T_{\mathrm{kalt}}$ die Temperatur des kalten Wassers und
+$T_m$ die Mischtemperatur, die sich einstellt.
+Analog ist $m_{\mathrm{warm}}$ die Masse des warmen Wassers und $m_{\mathrm{kalt}}$ die des kalten Wassers.
+\begin{table}[H]
+  \centering
+  \caption{Messwerte}
+  \label{tab:sechs}
+  \begin{tabular}{
+    l
+    S[table-format=2.1(2)]
+    S[table-format=3.1(2)]
+    S[table-format=2.1(2)]
+    S[table-format=3.1(2)]
+    S[table-format=2.1(2)]
+  }
+    \toprule
+    {Messung} & $T_{\mathrm{warm}}$ / \si{\degreeCelsius} & $m_{\mathrm{warm}}$ / \si{\gram}
+            & $T_{\mathrm{kalt}}$ / \si{\degreeCelsius}  &  $m_{\mathrm{kalt}}$ / \si{\gram}
+            & {$T_m$ / \si{\celsius}} \\
+    \midrule
+    1 & 89.4(0.1) & 257.1(0.1) & 20.2(0.1) & 408.1(0.1) & 43.3(0.1) \\
+    2 & 90.2(0.1) & 239.0(0.1) & 22.1(0.1) & 444.9(0.1) & 43.3(0.1) \\
+    3 & 90.0(0.1) & 235.0(0.1) & 22.9(0.1) & 462.7(0.1) & 42.8(0.1) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Durch einsetzen in x ergeben sich die folgenden Werte:
+\begin{align}
+  c_{\mathrm{g},1}m_{\mathrm{g},1} &= \qty{438.8}{\joule\per\kelvin} \\
+  c_{\mathrm{g},2}m_{\mathrm{g},2} &= \qty{350.4}{\joule\per\kelvin} \\
+  c_{\mathrm{g},3}m_{\mathrm{g},3} &= \qty{395.8}{\joule\per\kelvin}
+\end{align}
+Die ermittelnde Werte weichen voneinander ab. Für die weitere Auswertung wird ausschließlich der letzte Wert verwendet, da
+dort auf die passende Füllhöhe zur weiteren Durchführung geachtet wurde.
+
+Die Unsicherheit $\Delta(c_{\mathrm{g}}m_{\mathrm{g}})$ wird über die Gaußsche Fehlerfortpflanzung berechnet.
+
+\begin{equation}
+\begin{split}
+  \Delta(c_{\mathrm{g}}m_{\mathrm{g}}) = \Biggl[
+    &\left(\frac{\partial (c_{\mathrm{g}}m_{\mathrm{g}})}{\partial m_{\mathrm{warm}}}\,\Delta m_{\mathrm{warm}}\right)^2
+    + \left(\frac{\partial (c_{\mathrm{g}}m_{\mathrm{g}})}{\partial m_{\mathrm{kalt}}}\,\Delta m_{\mathrm{kalt}}\right)^2 \\
+    &+ \left(\frac{\partial (c_{\mathrm{g}}m_{\mathrm{g}})}{\partial T_{\mathrm{warm}}}\,\Delta T_{\mathrm{warm}}\right)^2
+    + \left(\frac{\partial (c_{\mathrm{g}}m_{\mathrm{g}})}{\partial T_{\mathrm{kalt}}}\,\Delta T_{\mathrm{kalt}}\right)^2 \\
+    &+ \left(\frac{\partial (c_{\mathrm{g}}m_{\mathrm{g}})}{\partial T_{\mathrm{m}}}\,\Delta T_{\mathrm{m}}\right)^2
+  \Biggr]^{1/2}
+\end{split}
+\end{equation}
+Über python uncertainties ergibt sich $\Delta(c_{\mathrm{g},3}m_{\mathrm{g},3}) = \qty{21}{\joule\per\kelvin}$.
+Damit lautet das Endergebnis für die dritte Messung
+\begin{equation}
+  c_{\mathrm{g},3}m_{\mathrm{g},3} = c_{\mathrm{g}}m_{\mathrm{g}} = \qty{396(21)}{\joule\per\kelvin}.
+\end{equation}
 
 \subsection{Spezifische Wärmekapazität Kupfer}
+Die Wärmekapazität wird mit der folgenden Formel x aus der Theorie berechnet:
+\begin{equation}
+  c_{\mathrm{k}} = \frac{(c_{\mathrm{W}}\, m_{\mathrm{W}} + c_{\mathrm{g}}m_{\mathrm{g}})\,(T_{\mathrm{m}} - T_{\mathrm{W}})}{m_{\mathrm{k}}\,(T_{\mathrm{k}} - T_{\mathrm{m}})}
+  \label{eqn:W}
+\end{equation}
+
+Die Masse des verwendeten Kupferzylinder beträgt $m_{\mathrm{Kupfer}} = \qty{145.95}{\gram}$.
+In \autoref{tab:vier} sind die Messwerte der vier Durchführungen zur Bestimmung der Wärmekapazität von Kupfer dargestellt.
+Hierbei ist $T_{\mathrm{w}}$ die Temperatur des Wassers und $m_{\mathrm{W}}$ die Masse.\\
+$T_{\mathrm{Kupfer}}$ ist die Temperatur des Kupfers nach erhitzen und $T_{\mathrm{m}}$ die Mischtemperatur, die sich 
+nach einigen Minuten einstellt.\\
+\begin{table}[H]
+  \centering
+  \caption{Messwerte zur Bestimmung der spezifischen Wärmekapazität von Kupfer.}
+  \label{tab:vier}
+  \begin{tabular}{
+    l
+    S[table-format=2.1(2)]
+    S[table-format=3.1(2)]
+    S[table-format=2.1(1)]
+    S[table-format=2.1(2)]
+  }
+    \toprule
+    {Messung} & {$T_{\mathrm{w}}$ / \si{\degreeCelsius}} & {$m_{\mathrm{W}}$ / \si{\gram}}
+              & {$T_{\mathrm{Kupfer}}$ / \si{\degreeCelsius}} & {$T_{\mathrm{m}}$ / \si{\degreeCelsius}} \\
+    \midrule
+    1 & 22.8(0.1) & 678.8(0.1) & 61.0(5) & 25.5(0.1) \\
+    2 & 21.9(0.1) & 681.2(0.1) & 55.0(5) & 24.1(0.1) \\
+    3 & 21.7(0.1) & 676.6(0.1) & 52.8(5) & 24.6(0.1) \\
+    4 & 21.3(0.1) & 670.8(0.1) & 63.2(5) & 24.2(0.1) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Für $T_{\mathrm{Kupfer}}$ wird eine höhere Unsicherheit verwendet, da die Bestimmung der Temperatur des Kupfers ungenau war.
+Mehr dazu in der Diskussion.\\
+Mit \autoref{eqn:W} ergeben sich die folgenden Werte:
+\begin{align}
+  c_{\mathrm{k},1} &= \qty{1.68}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},2} &= \qty{1.58}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},3} &= \qty{2.27}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},4} &= \qty{1.63}{\joule\per\gram\per\kelvin}
+\end{align}
+Der Mittelwert ergibt sich zu  $\bar{c}_{\mathrm{k}}=\qty{1.79}{\joule\per\gram\per\kelvin} $
+und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k}} = \qty{0.16}{\joule\per\gram\per\kelvin}$.
+
+Das Endergebnis lautet
+\begin{equation}
+  \bar{c}_{\mathrm{k}} = \qty{1.79(16)}{\joule\per\gram\per\kelvin}.
+\end{equation}
+Dieser Wert weicht extrem von dem Literaturwert $c_{\mathrm{Kupfer,lit}} = \qty{0.385}{\joule\per\gram\per\kelvin}$ ab
+und macht physikalisch keinen Sinn.
+Es kann angenommen werden, dass $T_{\mathrm{Kupfer}}$ viel zu niedrig gemmesen wurde und tatsächlich eher etwa $\qty{100}{\celsius}$ entspricht, was 
+die ungefähre Temperatur des Wasserbads war.
+Mit der neuen Temperatur von Kupfer ergeben sich die folgenden Werte für die Wärmekapazität:
+\begin{align}
+  c_{\mathrm{k},1,\mathrm{neu}} &= \qty{0.80}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},2,\mathrm{neu}} &= \qty{0.64}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},3,\mathrm{neu}} &= \qty{0.85}{\joule\per\gram\per\kelvin} \\
+  c_{\mathrm{k},4,\mathrm{neu}} &= \qty{0.84}{\joule\per\gram\per\kelvin}
+\end{align}
+Der Mittelwert ergibt sich zu  $\bar{c}_{\mathrm{k},\mathrm{neu}}=\qty{0.78}{\joule\per\gram\per\kelvin} $
+und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k},\mathrm{neu}} = \qty{0.05}{\joule\per\gram\per\kelvin}$.
+
+Das Endergebnis lautet
+\begin{equation}
+  \bar{c}_{\mathrm{k},\mathrm{neu}} = \qty{0.78(0.05)}{\joule\per\gram\per\kelvin}.
+\end{equation}
 
 \subsection{Spezifische Wärmekapazität Zinn}
+Es wird erneut \autoref{eqn:W} zur Berechnung verwendet.\\
+Die Masse des Zinnzylinders beträgt $m= \qty{138.63}{\gram}$.\\
+In \autoref{tab:eins} sind die Messwerte der Durchführungen zur Bestimmung der Wärmekapazität von Zinn dargestellt.
+Hierbei ist $T_{\mathrm{w}}$ die Temperatur des Wassers und $m_{\mathrm{W}}$ die Masse.\\
+$T_{\mathrm{Zinn}}$ ist die Temperatur des Zinns nach erhitzen und $T_{\mathrm{m}}$ die Mischtemperatur, die sich 
+nach einigen Minuten einstellt.
+
+\begin{table}[H]
+  \centering
+  \caption{Messwerte zur Bestimmung der spezifischen Wärmekapazität von Zinn.}
+  \label{tab:eins}
+  \begin{tabular}{
+    l
+    S[table-format=2.1(2)]
+    S[table-format=3.1(2)]
+    S[table-format=2.1(1)]
+    S[table-format=2.1(2)]
+  }
+    \toprule
+    {Messung} & {$T_{\mathrm{w}}$ / \si{\degreeCelsius}} & {$m_{\mathrm{W}}$ / \si{\gram}}
+              & {$T_{\mathrm{Zinn}}$ / \si{\degreeCelsius}} & {$T_{\mathrm{m}}$ / \si{\degreeCelsius}} \\
+    \midrule
+    1 & 21.2(0.1) & 682.5(0.1) & 75.6(5) & 22.8(0.1) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Für $T_{\mathrm{Zinn}}$ wird eine höhere Unsicherheit verwendet, da die Bestimmung der Temperatur des Kupfers ungenau war.
+Über python uncertainties wird nun der Gaußfehler berechnet.
+Das Endergebnis lautet
+\begin{equation}
+  c_{\mathrm{Zinn}} = \qty{0.71(0.06)}{\joule\per\gram\per\kelvin}
+\end{equation}
 
 \subsection{Bestimmung der jeweiligen Molwärme}
+
+Die Molwärme bei konstantem Druck folgt aus der spezifischen Wärmekapazität und der molaren Masse $M$
+\begin{equation}
+    C_p = c_{\mathrm{k}} \cdot M .
+    \label{eq:Cp}
+\end{equation}
+Die Umrechnung auf die Molwärme bei konstantem Volumen erfolgt mit
+\begin{equation}
+    C_V = C_p - 9\,\alpha^2 \kappa V_0 T \,, \qquad V_0 = \frac{M}{\rho} \,.
+    \label{eq:CV}
+\end{equation}
+Dabei ist $\alpha$ der lineare Ausdehnungskoeffizient, $\kappa$ der Kompressionsmodul, $V_0$ das Molvolumen und $\rho$ die Dichte. 
+Die Materialwerte werden \autoref{fig:M} entnommen und als fehlerfrei angenommen.
+Als Temperatur $T$ wird die Mischtemperatur verwendet.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Tabelle.png}
+    \caption{Materialwerte.\cite{v201_anleitung}}
+    \label{fig:M}
+\end{figure}
+
+\subsubsection{Kupfer}
+Mit \autoref{fig:M} ergibt sich für die molare Masse $M =\qty{63.5}{\gram\per\mole} $.
+Mit \autoref{eqn:Cp} ergibt sich für die Molwärme bei konstantem Druck
+\begin{equation}
+  c_{p,\mathrm{Kupfer}} = \qty{49.53(3.18)}{\joule\per\mole\per\kelvin}.
+\end{equation}
+Da $M$ als fehlerfrei angenommen wird kann die Unsicherheit von $c_{p,\mathrm{cu}}$ über 
+$\Delta c_{p,\mathrm{Kupfer}} = M \cdot \Delta \bar{c}_{\mathrm{kupfer},\mathrm{neu}} $ berechnet werden.
+Für das Molvolumen $V_0 $ ergibt sich mit \autoref{eqn:CV} $V_0 = \qty{7.087e-6}{\cubic\metre\per\mole}$.
+Der Mittelwert der Mischtemperatur ergibt sich zu $\bar T_{\mathrm{m,Kupfer}} = \qty{297.75}{\kelvin}$.
+Nun lässt sich die Molwärme bei konstantem Volumen über \autoref{eqn:CV} berechnen.
+Einsetzen der Werte ergibt 
+\begin{equation}
+  c_{V,\mathrm{Kupfer}} = \qty{48.80(3.18)}{\joule\per\mole\per\kelvin}.
+\end{equation}
+Die Unsicherheit bleibt gleich wie bei $\Delta c_{p,\mathrm{Kupfer}}$, da alle anderen Größen als fehlerfrei angenommen werden.
+
+\subsubsection{Zinn}
+Mit \autoref{fig:M} ergibt sich für die molare Masse $M =\qty{118.7}{\gram\per\mole} $.
+Mit \autoref{eqn:Cp} ergibt sich für die Molwärme bei konstantem Druck
+\begin{equation}
+  c_{p,\mathrm{Zinn}} = \qty{84.28(7.12)}{\joule\per\mole\per\kelvin}.
+\end{equation}
+Da $M$ als fehlerfrei angenommen wird kann die Unsicherheit von $c_{p,\mathrm{Zinn}}$ über 
+$\Delta c_{p,\mathrm{Zinn}} = M \cdot \Delta \bar{c}_{\mathrm{Zinn},\mathrm{neu}} $ berechnet werden.
+Für das Molvolumen $V_0 $ ergibt sich mit \autoref{eqn:CV} $V_0 = \qty{16.305e-6}{\cubic\metre\per\mole}$.
+Die Mischtemperatur lautet $T_{\mathrm{m,Zinn}} = \qty{295.95}{\kelvin}$.
+Nun lässt sich die Molwärme bei konstantem Volumen über \autoref{eqn:CV} berechnen.
+Einsetzen der Werte ergibt 
+\begin{equation}
+  c_{V,\mathrm{Zinn}} = \qty{82.54(7.17)}{\joule\per\mole\per\kelvin}.
+\end{equation}
+Die Unsicherheit bleibt gleich wie bei $\Delta c_{V,\mathrm{Zinn}}$, da alle anderen Größen als fehlerfrei angenommen werden.
