@@ -2,14 +2,15 @@
 \label{sec:Auswertung}
 
 \subsection{Bestimmung der Wärmekapazität des Kalorimeters}
-Zur Berechnung wird die folgende Formel x aus der Theorie verwendet:
+Zur Berechnung wird die folgende Formel verwendet:
 \begin{equation}
-  K 
+  c_g m_g = \frac{c_w m_y (T_y - T_m) - c_w m_x (T_m - T_x)}{T_m - T_x}
+  \label{eqn:cgmg}
 \end{equation}
 Die Messwerte der drei Durchführungen zur Bestimmung der Wärmekapazität des Kalorimeters sind in \autoref{tab:sechs} aufgeführt.
-Hierbei ist $T_{\mathrm{warm}}$ die Temperatur des warmen Wassers, $T_{\mathrm{kalt}}$ die Temperatur des kalten Wassers und
+Hierbei ist $T_{\mathrm{warm}} = T_y$ die Temperatur des warmen Wassers, $T_{\mathrm{kalt}} = T_x$ die Temperatur des kalten Wassers und
 $T_m$ die Mischtemperatur, die sich einstellt.
-Analog ist $m_{\mathrm{warm}}$ die Masse des warmen Wassers und $m_{\mathrm{kalt}}$ die des kalten Wassers.
+Analog ist $m_{\mathrm{warm}} = m_y$ die Masse des warmen Wassers und $m_{\mathrm{kalt}} = m_x$ die des kalten Wassers.
 \begin{table}[H]
   \centering
   \caption{Messwerte}
@@ -33,7 +34,7 @@ Analog ist $m_{\mathrm{warm}}$ die Masse des warmen Wassers und $m_{\mathrm{kalt
     \bottomrule
   \end{tabular}
 \end{table}
-Durch einsetzen in x ergeben sich die folgenden Werte:
+Durch einsetzen in \autoref{eqn:cgmg} ergeben sich die folgenden Werte:
 \begin{align}
   c_{\mathrm{g},1}m_{\mathrm{g},1} &= \qty{438.8}{\joule\per\kelvin} \\
   c_{\mathrm{g},2}m_{\mathrm{g},2} &= \qty{350.4}{\joule\per\kelvin} \\
@@ -62,7 +63,7 @@ Damit lautet das Endergebnis für die dritte Messung
 \end{equation}
 
 \subsection{Spezifische Wärmekapazität Kupfer}
-Die Wärmekapazität wird mit der folgenden Formel x aus der Theorie berechnet:
+Die Wärmekapazität wird mit der folgenden Formel berechnet:
 \begin{equation}
   c_{\mathrm{k}} = \frac{(c_{\mathrm{W}}\, m_{\mathrm{W}} + c_{\mathrm{g}}m_{\mathrm{g}})\,(T_{\mathrm{m}} - T_{\mathrm{W}})}{m_{\mathrm{k}}\,(T_{\mathrm{k}} - T_{\mathrm{m}})}
   \label{eqn:W}
@@ -105,13 +106,13 @@ Mit \autoref{eqn:W} ergeben sich die folgenden Werte:
   c_{\mathrm{k},4} &= \qty{1.63}{\joule\per\gram\per\kelvin}
 \end{align}
 Der Mittelwert ergibt sich zu  $\bar{c}_{\mathrm{k}}=\qty{1.79}{\joule\per\gram\per\kelvin} $
-und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k}} = \qty{0.16}{\joule\per\gram\per\kelvin}$.
+und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k}} = \qty{0.16}{\joule\per\gram\per\kelvin}$ (\cite{uncertainties}).
 
 Das Endergebnis lautet
 \begin{equation}
   \bar{c}_{\mathrm{k}} = \qty{1.79(16)}{\joule\per\gram\per\kelvin}.
 \end{equation}
-Dieser Wert weicht extrem von dem Literaturwert $c_{\mathrm{Kupfer,lit}} = \qty{0.385}{\joule\per\gram\per\kelvin}$ ab
+Dieser Wert weicht extrem von dem Literaturwert $c_{\mathrm{Kupfer,lit}} = \qty{0.381}{\joule\per\gram\per\kelvin}$(\cite{Wärmekapazitäten}) ab
 und macht physikalisch keinen Sinn.
 Es kann angenommen werden, dass $T_{\mathrm{Kupfer}}$ viel zu niedrig gemmesen wurde und tatsächlich eher etwa $\qty{100}{\celsius}$ entspricht, was 
 die ungefähre Temperatur des Wasserbads war.
@@ -123,7 +124,7 @@ Mit der neuen Temperatur von Kupfer ergeben sich die folgenden Werte für die W�
   c_{\mathrm{k},4,\mathrm{neu}} &= \qty{0.84}{\joule\per\gram\per\kelvin}
 \end{align}
 Der Mittelwert ergibt sich zu  $\bar{c}_{\mathrm{k},\mathrm{neu}}=\qty{0.78}{\joule\per\gram\per\kelvin} $
-und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k},\mathrm{neu}} = \qty{0.05}{\joule\per\gram\per\kelvin}$.
+und der Standardfehler des Mittelwerts zu $\Delta\bar{c}_{\mathrm{k},\mathrm{neu}} = \qty{0.05}{\joule\per\gram\per\kelvin}$ (\cite{uncertainties}).
 
 Das Endergebnis lautet
 \begin{equation}
@@ -157,8 +158,8 @@ nach einigen Minuten einstellt.
     \bottomrule
   \end{tabular}
 \end{table}
-Für $T_{\mathrm{Zinn}}$ wird eine höhere Unsicherheit verwendet, da die Bestimmung der Temperatur des Kupfers ungenau war.
-Über python uncertainties wird nun der Gaußfehler berechnet.
+Für $T_{\mathrm{Zinn}}$ wird eine höhere Unsicherheit verwendet, da die Bestimmung der Temperatur ungenau war.
+Über python uncertainties (\cite{uncertainties}) wird nun der Gaußfehler berechnet.
 Das Endergebnis lautet
 \begin{equation}
   c_{\mathrm{Zinn}} = \qty{0.71(0.06)}{\joule\per\gram\per\kelvin}
@@ -218,4 +219,4 @@ Einsetzen der Werte ergibt
 \begin{equation}
   c_{V,\mathrm{Zinn}} = \qty{82.54(7.17)}{\joule\per\mole\per\kelvin}.
 \end{equation}
-Die Unsicherheit bleibt gleich wie bei $\Delta c_{V,\mathrm{Zinn}}$, da alle anderen Größen als fehlerfrei angenommen werden.
+Die Unsicherheit bleibt gleich wie bei $\Delta c_{p,\mathrm{Zinn}}$, da alle anderen Größen als fehlerfrei angenommen werden.

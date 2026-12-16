@@ -1,12 +1,12 @@
 \section{Diskussion}
 \label{sec:Diskussion}
 
-\subsection{Vergleich der Werte}
+In diesem Versuch sollte geprüft werden, ob sich die Wärmeschwingungen von Atomen in Festkörpern mit der klassischen Physik (Dulong-Petitsches Gesetz, also etwa $3R$) oder mit der Quantenmechanik (Einstein-Modell) beschreiben lassen. Dafür wurden die spezifischen Wärmekapazitäten und Molwärmen von Kupfer und Zinn mithilfe eines Mischungskalorimeters bestimmt.\\
 
-%%Quelle noch ergänzen
+\subsection{Vergleich der Werte}
 \begin{table}[H]
     \centering
-    \caption{Vergleich der experimentell bestimmten Wärmekapazitäten mit den Literatur- und Theoriewerten.}
+    \caption{Vergleich der experimentell bestimmten Wärmekapazitäten mit den Literatur- und Theoriewerten.\cite{Wärmekapazitäten}}
     \label{tab:vergleich_waermekapazitaeten}
     \begin{tabular}{l|cc|cc}
         \hline
@@ -17,19 +17,25 @@
         & Experiment & Vergleichswert \\
         \hline
         $c$ / $\frac{\mathrm{J}}{\mathrm{g\,K}}$
-        & $0{,}78 \pm 0{,}05$ & $0{,}385$
-        & $0{,}71 \pm 0{,}06$ & $c_{\mathrm{Sn,lit}}$ \\
+        & $0{,}78 \pm 0{,}05$ & $0{,}381$
+        & $0{,}71 \pm 0{,}06$ & $0{,}230$ \\
 
         $C_V$ / $\frac{\mathrm{J}}{\mathrm{mol\,K}}$
         & $48{,}80 \pm 3{,}18$ & $3R=24{,}94$
-        & $82{,}54 \pm 7{,}12$ & $3R=24{,}94$ \\
+        & $82{,}54 \pm 7{,}17$ & $3R=24{,}94$ \\
         \hline
     \end{tabular}
 \end{table}
-
-\subsection{Fehlerquellen}
-In diesem Versuch sollte geprüft werden, ob sich die Wärmeschwingungen von Atomen in Festkörpern mit der klassischen Physik (Dulong-Petitsches Gesetz, also etwa $3R$) oder mit der Quantenmechanik (Einstein-Modell) beschreiben lassen. Dafür wurden die spezifischen Wärmekapazitäten und Molwärmen von Kupfer und Zinn mithilfe eines Mischungskalorimeters bestimmt.\\
-\subsection{Ergebnisse}
+Um die Messwerte quantitativ zu vergleichen, wird die prozentuale Abweichung zwischen dem experimentell bestimmten Wert und dem theoretischen Wert betrachtet. 
+Sie ist definiert als
+\begin{equation}
+  \Delta_\% = \frac{\left| c_\text{exp} - c_\text{theo} \right|}{c_\text{theo}} \cdot \qty{100}{\percent}.
+\end{equation}
+Die experimentell bestimmten Werte weisen bei beiden Metallen deutliche Abweichungen von den Literatur- und Theoriewerten auf.
+Bei Kupfer liegt die spezifische Wärmekapazität um rund $\qty{104.7}{\percent}$ über dem Literaturwert, während die ermittelte Molwärme $C_V$ 
+den theoretischen Wert von $3R$ um etwa $\qty{95.7}{\percent}$ überschreitet. Noch ausgeprägter fallen die Differenzen bei Zinn aus. 
+Hier weicht die spezifische Wärmekapazität um ungefähr $\qty{208.7}{\percent}$ vom Literaturwert ab, und die berechnete Molwärme $C_V$ liegt um
+rund $\qty{231}{\percent}$ über dem Dulong-Petitschen Theoriewert.
 
 \subsection{Fehlerquellen}
 Eine mögliche Fehlerquelle stellt die ungenaue Temperaturmessung des Metallzylinders dar. Obwohl das Wasser eine Temperatur von 100 °C aufwies, lag die gemessene Temperatur des Zylinders deutlich darunter. Dies könnte auf einen unzureichenden Kontakt zwischen Thermometer und Zylinder oder eine vorzeitige Ablesung zurückzuführen sein. Die dadurch entstandene Abweichung beeinflusst die Berechnung der Wärmekapazität und kann zu einem erhöhten Wert führen.\\

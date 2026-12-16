@@ -30,7 +30,7 @@ print(f"c_k = {mittel:.2f} +- {sem:.2f} J/(g K)")
 cgmg = ufloat(395.8, 21)      # J/K
 c_W = 4.18                    # J/(g K)
 
-# Spezifische Wärmekapazität Zinn (Tabelle 3)
+# Spezifische Wärmekapazität Zinn (
 m_Sn = 138.63                 # g
 T_w  = ufloat(21.2, 0.1)      # °C
 m_W  = ufloat(682.5, 0.1)     # g
@@ -46,4 +46,4 @@ cu_c_neu = np.array([0.80284889, 0.64409908, 0.84960287, 0.83876428])
 cu_mittel = cu_c_neu.mean()
 cu_sem    = cu_c_neu.std(ddof=1) / np.sqrt(len(cu_c_neu))
 
-print(f"c_k,neu = {cu_mittel:.2f} +- {cu_sem:.2f} J/(g K)")   # 0.78 +- 0.05
+print(f"c_k,neu = {cu_mittel:.2f} +- {cu_sem:.2f} J/(g K)")   
