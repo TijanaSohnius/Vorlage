@@ -2,7 +2,7 @@
 \label{sec:Auswertung}
 
 \subsection{Bestimmung der Zeitkonstante eines RC-Gliedes}
-Zur Bestimmung der Zeitkonstante $\tau$ unter einer anliegenden Rechteckspannung bei einer Frequenz von $f = 540 \unit{\hertz}$ werden dem Thermodruck Wertepaare $(t, U_C)$ entnommen, siehe Tabelle \ref{tab:messwerte1}. Um das exponentielle Entladungsgesetz
+Zur Bestimmung der Zeitkonstante $\tau$ unter einer anliegenden Rechteckspannung bei einer Frequenz von $f = 540 \unit{\hertz}$ werden dem Oszilloskopbild Wertepaare $(t, U_C)$ entnommen, siehe Tabelle \ref{tab:messwerte1}. Um das exponentielle Entladungsgesetz
 \begin{equation}
     U_C(t) = U_0 \cdot \mathrm{e}^{-\frac{t}{RC}} 
 \end{equation}
@@ -58,17 +58,17 @@ berechnet, wobei $\Delta U = 0,1 \unit{\volt}$ und $U_{\max} = 3,6 \unit{\volt}$
     \caption{Halblogarithmische Darstellung der Kondensatorentladung mit Ausgleichsgerade.}
     \label{fig:aufgabe_a}
 \end{figure}
-Aus der linearen Regression, deren Fehlerrechnung computergestützt mithilfe von Python durchgeführt wurde, wird für die allgemeine Exponentialfunktion $Q(t) = \mathrm{e}^{at}$ eine Steigung von $ a = (-0,02341 \pm 0,00062)\unit{\per\micro\second}$ ermittelt. Über den Zusammenhang $\tau = RC = -\frac{1}{a}$ berechnet sich die Zeitkonstante zu
+Aus der linearen Regression, deren Fehlerrechnung computergestützt mithilfe von Python durchgeführt wurde, wird für die allgemeine Exponentialfunktion $Q(t) = \mathrm{e}^{at}$ eine Steigung von $ a = (-0,02288 \pm 0,00039)\unit{\per\micro\second}$ ermittelt. Das Bestimmtheitsmaß $R^2$ gibt an, wie gut die Ausgleichsgerade die Messwerte beschreibt, der Wert $R^2= 0,99793$ steht dabei für eine gute Anpassung. Über den Zusammenhang $\tau = RC = -\frac{1}{a}$ berechnet sich die Zeitkonstante zu
 \begin{equation}
-    \tau = -\frac{1}{(-0,02341 \unit{\per\micro\second})} = 42,72 \unit{\micro\second}
+    \tau = -\frac{1}{(-0,02288 \unit{\per\micro\second})} = 43,71 \unit{\micro\second}
 \end{equation}
 Die zugehörige Messunsicherheit wird ebenfalls mittels Gauß'scher Fehlerfortpflanzung bestimmt:
 \begin{equation}
-    \Delta \tau = \frac{\Delta a}{a^2} = 0,85 \unit{\micro\second} 
+    \Delta \tau = \frac{\Delta a}{a^2} = 0,74 \unit{\micro\second} 
 \end{equation}
 Als Endergebnis für die Zeitkonstante des untersuchten RC-Gliedes ergibt sich somit:
 \begin{equation}
-    \tau = (42,72 \pm 0,85) \unit{\micro\second} = (0,04272 \pm 0,00085) \unit{\milli\second}
+    \tau = (43,71 \pm 0,74) \unit{\micro\second} = (0,04371 \pm 0,00074) \unit{\milli\second}
 \end{equation}
 
 \subsection{Amplitude in Abhängigkeit von der Frequenz}

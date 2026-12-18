@@ -5,7 +5,7 @@ from scipy.optimize import curve_fit
 # 1 Diagramm
 t_us = np.array([0.0, 25.0, 37.5, 50.0, 62.5, 75.0, 100.0, 125.0, 150.0])
 Y = np.array([0.0, -0.63, -0.82, -1.14, -1.39, -1.71, -2.21, -2.81, -3.51])
-
+dY = np.full_like(Y, 0.05)
 
 def linear_func(t, a, b):
   return a * t + b
@@ -14,6 +14,15 @@ popt, pcov = curve_fit(linear_func, t_us, Y)
 a = popt[0]
 b = popt[1]
 
+# Bestimmtheitsmaß 
+Y_fit = linear_func(t_us, a, b)
+
+SS_res = np.sum((Y - Y_fit)**2)
+SS_tot = np.sum((Y - np.mean(Y))**2)
+
+R_squared = 1 - (SS_res / SS_tot)
+
+print(f"Bestimmtheitsmaß R² = {R_squared:.5f}")
 
 da = np.sqrt(pcov[0, 0])  # Fehler der Steigung Δa
 db = np.sqrt(pcov[1, 1])  # Fehler des Achsenabschnitts Δb
@@ -31,7 +40,15 @@ Y_line = linear_func(t_line, a, b)
 
 plt.figure(figsize=(8, 5), dpi=150)
 
-plt.plot(t_us, Y, "o", color="#1f77b4", markersize=6, label="Messwerte")
+plt.errorbar(
+    t_us, Y, yerr=dY,
+    fmt="o",
+    color="#1f77b4",
+    markersize=6,
+    capsize=3,
+    elinewidth=1,
+    label="Messwerte mit Fehlerbalken"
+)
 plt.plot(
     t_line,
     Y_line,
@@ -41,6 +58,7 @@ plt.plot(
     label=(
         f"Ausgleichsgerade: $Y(t) = ({a:.5f} \\pm {da:.5f})\\,\\mu\\mathrm{{s}}^{{-1}}"
         f" \\cdot t + ({b:.3f} \\pm {db:.3f})$"
+        f"\n$R^2 = {R_squared:.5f}$"
     ),
 )
 
