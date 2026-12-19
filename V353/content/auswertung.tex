@@ -107,8 +107,8 @@ In Tabelle~\ref{tab:messdaten2} sind die gemessenen Frequenzen $\nu$, die zugeh�
         8000   & 8,99 & $0,25 \pm 0,10$ & 0,14 & 0,058 \\
         10000  & 9,21 & $0,25 \pm 0,10$ & 0,14 & 0,058 \\
         20000  & 9,90 & $0,10 \pm 0,10$ & 0,06 & 0,057 \\
-        30000  & --   & nicht messbar   & --   & --    \\
-        40000  & --   & nicht messbar   & --   & --    \\
+        30000  & --   & $0,00 \pm 0,10$ & --   & --    \\
+        40000  & --   & $0,00 \pm 0,10$ & --   & --    \\
         \bottomrule
     \end{tabular}
     \caption{Mess- und Auswertungsdaten zur Bestimmung des Frequenzgangs.}
@@ -126,9 +126,10 @@ Mithilfe der Methode der kleinsten Quadrate (\texttt{curve\_fit} in Python) werd
 \begin{equation}
     \tau = (131,3 \pm 3,9) \unit{\micro\second} = (0,1313 \pm 0,0039)\unit{\milli\second} 
 \end{equation}
+mit einem reudizerten Chi-Quadrat von $0.0004$, ist die Abweichung deutlich kleiner als 1 und somit kleiner als erwartet.\\
 
 \subsection{Bestimmung der Phasenverschiebung}
-Nach Gleichung x der Versuchsanleitung ergibt sich für die Frequenzabhängigkeit der Phasenverschiebung $\varphi(\nu)$ zwischen Generator- und Kondensatorspannung mit $\omega = 2\pi\nu$ und $\tau = RC$:
+Nach \autoref{eqn:phase} der Versuchsanleitung ergibt sich für die Frequenzabhängigkeit der Phasenverschiebung $\varphi(\nu)$ zwischen Generator- und Kondensatorspannung mit $\omega = 2\pi\nu$ und $\tau = RC$:
 \begin{equation}
     \varphi(\nu) = -\arctan(2\pi \nu \tau)
 \end{equation}
@@ -148,7 +149,7 @@ In der Tabelle \ref{tab:Messdaten3} sind die eingestellten Frequenzen $\nu$, die
     \vspace{0.2cm}
     \begin{tabular}{r c c c c}
         \toprule
-        \textbf{Frequenz/ $\unit{\hertz}$} & $\ln(\nu /\unit{\hertz} )$ & \textbf{Versatz $a$ / $\unit{\milli\second}$} & \textbf{Phase $\varphi$ / rad} & \textbf{Unsicherheit $\Delta\varphi$ / rad} \\
+        \textbf{Frequenz/ $\unit{\hertz}$} & $\ln(\nu / 1 \unit{\hertz} )$ & \textbf{Versatz $a$ / $\unit{\milli\second}$} & \textbf{Phase $\varphi$ / rad} & \textbf{Unsicherheit $\Delta\varphi$ / rad} \\
         \midrule
         40     & 3,69 & 0                    & --    & --    \\
         100    & 4,61 & 0                    & --    & --    \\
@@ -180,9 +181,10 @@ Die letzten Messwerte wurden aufgrund ihrer deutlichen Abweichung vom theoretisc
 \begin{equation}
     \tau = (0,0197 \pm 0,0018) \unit{\milli\second} 
 \end{equation}
+mit einem reudizerten Chi-Quadrat von $2.003$, ist die Abweichung deutlich größer als 1 und somit größer als erwartet.\\
 
 \subsection{RC-Schaltkreis als Integrator}
-Ein RC-Tiefpass, bei dem die Ausgangsspannung $U_C$ am Kondensator abgegriffen wird, wirkt bei sehr hohen Frequenzen als Integrator. Im Folgenden wurde die Frequenz des Funktionsgenerators für alle drei untersuchten Signalformen fest auf $f = \SI{10}{\kilo\hertz}$ eingestellt. Da in diesem Frequenzbereich nahezu die gesamte externe Erregerspannung $U_e$ am ohmschen Widerstand $R$ abfällt ($U_R \approx U_e$), ergibt sich für den Ladestrom $I(t) \approx \frac{U_e(t)}{R}$ und somit für die am Kondensator abgegriffene Spannung der Zusammenhang\\
+Ein RC-Tiefpass, bei dem die Ausgangsspannung $U_C$ am Kondensator abgegriffen wird, wirkt bei sehr hohen Frequenzen als Integrator. Im Folgenden wurde die Frequenz des Funktionsgenerators für alle drei untersuchten Signalformen fest auf $f = \SI{10}{\kilo\hertz}$ eingestellt. Da in diesem Frequenzbereich nahezu die gesamte Spannung des Signalgenerators $U_e$ am ohmschen Widerstand $R$ abfällt ($U_R \approx U_e$), ergibt sich für den Ladestrom $I(t) \approx \frac{U_e(t)}{R}$ und somit für die am Kondensator abgegriffene Spannung der Zusammenhang\\
 \begin{equation}
     U_C(t) = \frac{1}{C} \int I(t)\,\mathrm{d}t \approx \frac{1}{RC} \int U_e(t)\,\mathrm{d}t
 \end{equation}

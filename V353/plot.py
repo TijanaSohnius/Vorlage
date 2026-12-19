@@ -88,9 +88,18 @@ dtau_s = np.sqrt(pcov[0, 0])
 tau_us = tau_s * 1e6
 dtau_us = dtau_s * 1e6
 
+A_fit = tiefpass_ln(ln_f, tau_s)
+chi_quadrat = np.sum((A_norm - A_fit)**2)
+
+N = len(A_norm)
+p = len(popt)
+freiheitsgrade = N - p
+chi_quadrat_reduziert = chi_quadrat / freiheitsgrade
+
 print("=== Ergebnisse Aufgabe b ===")
 print(f"Zeitkonstante tau = RC = {tau_us:.2f} ± {dtau_us:.2f} µs")
-
+print(f"Chi-Quadrat = {chi_quadrat:.6f}")
+print(f"Reduziertes Chi-Quadrat = {chi_quadrat_reduziert:.6f}")
 
 x_line = np.linspace(min(ln_f) - 0.2, max(ln_f) + 0.2, 300)
 y_line = tiefpass_ln(x_line, tau_s)
@@ -110,7 +119,9 @@ plt.plot(
     "-",
     color="#d627a1",
     linewidth=2.0,
-    label=f"Fit: $\\tau = RC = ({tau_us:.1f} \\pm {dtau_us:.1f})\\,\\mu\\mathrm{{s}}$",
+    label=f"Fit: $\\tau = RC = ({tau_us:.1f} \\pm {dtau_us:.1f})\\,\\mu\\mathrm{{s}}$" 
+    f"\n$\\chi^2 = {chi_quadrat:.4f}$"
+    f"\n$\\chi^2_\\mathrm{{red}} = {chi_quadrat_reduziert:.4f}$",
 )
 plt.xlabel(r"$\ln(\nu / \mathrm{Hz})$", fontsize=11)
 plt.ylabel(r"Relativamplitude $A(\nu) / U_0$", fontsize=11)
@@ -120,73 +131,7 @@ plt.tight_layout()
 
 plt.savefig("diagramm_aufgabe_b_direkt.png")
 plt.show()
-ln_f = np.array([5.30, 6.00, 6.40, 6.69, 6.91, 7.60, 8.29, 8.70, 8.99, 9.21, 9.90])
-phi_rad = np.array([0.050, 0.151, 0.188, 0.201, 0.251, 0.251, 0.452, 0.528, 0.503, 0.440, 0.503])
-dphi_rad = np.array([0.050, 0.101, 0.075, 0.050, 0.063, 0.063, 0.050, 0.075, 0.050, 0.063, 0.126])
 
-def phase_betrag_ln(x, tau):
-  v = np.exp(x)
-  return np.arctan(2.0 * np.pi * v * tau)
-
-popt_w, pcov_w = curve_fit(
-    phase_betrag_ln, ln_f, phi_rad, sigma=dphi_rad, absolute_sigma=True, p0=[10e-6]
-)
-tau_w_ms = popt_w[0] * 1e3
-dtau_w_ms = np.sqrt(pcov_w[0, 0]) * 1e3
-
-popt_u, pcov_u = curve_fit(phase_betrag_ln, ln_f, phi_rad, p0=[10e-6])
-tau_u_ms = popt_u[0] * 1e3
-dtau_u_ms = np.sqrt(pcov_u[0, 0]) * 1e3
-
-print(f"Gewichtet:   tau = ({tau_w_ms:.4f} ± {dtau_w_ms:.4f}) ms")
-print(f"Ungewichtet: tau = ({tau_u_ms:.4f} ± {dtau_u_ms:.4f}) ms")
-
-x_line = np.linspace(min(ln_f) - 0.2, max(ln_f) + 0.2, 300)
-y_line_w = phase_betrag_ln(x_line, popt_w[0])
-y_line_u = phase_betrag_ln(x_line, popt_u[0])
-
-plt.figure(figsize=(8.5, 5.5), dpi=150)
-plt.errorbar(
-    ln_f,
-    phi_rad,
-    yerr=dphi_rad,
-    fmt="o",
-    color="#1f77b4",
-    ecolor="#1f77b4",
-    elinewidth=1.2,
-    capsize=3,
-    label=r"Messwerte $|\varphi|$ mit $\Delta\varphi$",
-)
-plt.plot(
-    x_line,
-    y_line_w,
-    "-",
-    color="#d62728",
-    linewidth=2.0,
-    label=(
-        f"Gewichteter Fit: $\\tau = ({tau_w_ms:.4f} \\pm"
-        f" {dtau_w_ms:.4f})\\,\\mathrm{{ms}}$"
-    ),
-)
-plt.plot(
-    x_line,
-    y_line_u,
-    "--",
-    color="#2ca02c",
-    linewidth=1.5,
-    label=(
-        f"Ungewichteter Fit: $\\tau = ({tau_u_ms:.4f} \\pm"
-        f" {dtau_u_ms:.4f})\\,\\mathrm{{ms}}$"
-    ),
-)
-plt.xlabel(r"$\ln(\nu / \mathrm{Hz})$", fontsize=11)
-plt.ylabel(r"Phasenverschiebung $|\varphi|$ in $\mathrm{rad}$", fontsize=11)
-plt.grid(True, linestyle="--", alpha=0.6)
-plt.legend(loc="upper left", fontsize=9.5)
-plt.tight_layout()
-
-plt.savefig("diagramm_aufgabe_c_gelb.png")
-plt.show()
 
 # Diagramm 3
 ln_f = np.array(
@@ -219,7 +164,16 @@ popt_w, pcov_w = curve_fit(
 tau_w_ms = popt_w[0] * 1e3
 dtau_w_ms = np.sqrt(pcov_w[0, 0]) * 1e3
 
+phi_fit = phase_betrag_ln(ln_f_fit, popt_w[0])
+chi_quadrat = np.sum(
+    ((phi_rad_fit - phi_fit) / dphi_rad_fit)**2
+)
+freiheitsgrade = len(phi_rad_fit) - len(popt_w)
+chi_quadrat_red = chi_quadrat / freiheitsgrade
+
 print(f"Gewichtet: tau = ({tau_w_ms:.4f} ± {dtau_w_ms:.4f}) ms")
+print(f"Chi-Quadrat = {chi_quadrat:.4f}")
+print(f"Reduziertes Chi-Quadrat = {chi_quadrat_red:.4f}")
 
 x_line = np.linspace(min(ln_f) - 0.2, max(ln_f) + 0.2, 300)
 y_line_w = phase_betrag_ln(x_line, popt_w[0])
@@ -261,6 +215,8 @@ plt.plot(
     label=(
         f"Gewichteter Fit: $\\tau = ({tau_w_ms:.4f} \\pm"
         f" {dtau_w_ms:.4f})\\,\\mathrm{{ms}}$"
+        f"\n$\\chi^2 = {chi_quadrat:.3f}$"
+        f"\n$\\chi^2_\\mathrm{{red}} = {chi_quadrat_red:.3f}$"
     ),
 )
 plt.xlabel(r"$\ln(\nu / \mathrm{Hz})$", fontsize=11)
